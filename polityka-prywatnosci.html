@@ -87,6 +87,9 @@
   footer .inner{max-width:820px;margin:0 auto;padding:24px;font-family:'JetBrains Mono',monospace;
                 font-size:.72rem;color:var(--txt-dim);display:flex;flex-direction:column;gap:6px;}
 </style>
+<!-- Statystyki odwiedzin: Umami Cloud (region UE), bez cookies. Opis: polityka-prywatnosci.html#analityka -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="UMAMI-WEBSITE-ID" data-domains="tektoria.pl" data-do-not-track="true"></script>
+<script defer src="/pomiar.js"></script>
 </head>
 <body>
 
@@ -99,13 +102,14 @@
 <div class="wrap">
   <div class="eyebrow">dokument</div>
   <h1>Polityka prywatności</h1>
-  <div class="updated">serwis tektoria.pl · wersja z dnia 23 listopada 2026 r. (poprzednia: 4 listopada 2026 r.)</div>
+  <div class="updated">serwis tektoria.pl · wersja z dnia 15 grudnia 2026 r. (poprzednia: 23 listopada 2026 r.)</div>
 
   <div class="box">
-    <p><strong>W skrócie.</strong> Serwis nie używa plików cookies, nie ma na sobie żadnego narzędzia
-    analitycznego ani reklamowego i nie śledzi odwiedzających. Fonty są hostowane na tym samym serwerze
-    co strona, więc samo jej otwarcie nie przekazuje Twojego adresu IP żadnej firmie trzeciej.
-    Dane osobowe zbieram wyłącznie wtedy, gdy sam wypełnisz formularz zgłoszenia.</p>
+    <p><strong>W skrócie.</strong> Serwis nie używa plików cookies ani narzędzi reklamowych.
+    Od grudnia 2026 r. liczę odwiedziny narzędziem Umami (region UE), które nie zapisuje niczego
+    w Twojej przeglądarce i nie przechowuje adresu IP w statystykach — szczegóły w
+    <a href="#analityka">punkcie 7</a>. Fonty są hostowane na tym samym serwerze co strona.
+    Dane, które pozwalają Cię zidentyfikować (imię, e-mail), zbieram wyłącznie wtedy, gdy sam wypełnisz formularz zgłoszenia.</p>
   </div>
 
   <h2><span class="num">1.</span>Kto jest administratorem Twoich danych</h2>
@@ -187,6 +191,12 @@
       <td>przekazanie poza EOG na podstawie standardowych klauzul umownych</td>
     </tr>
     <tr>
+      <td>Umami Software, Inc. (usługa Umami Cloud)</td>
+      <td>statystyki odwiedzin strony, bez cookies — patrz <a href="#analityka">punkt 7</a></td>
+      <td>dane statystyczne przechowywane w regionie UE wybranym w ustawieniach konta; dostawca ma siedzibę w USA —
+          przekazanie danych na podstawie standardowych klauzul umownych zawartych w umowie powierzenia przetwarzania</td>
+    </tr>
+    <tr>
       <td>Cloudflare, Inc.</td>
       <td>obsługa DNS domeny tektoria.pl</td>
       <td>przekazanie poza EOG na podstawie standardowych klauzul umownych</td>
@@ -223,16 +233,31 @@
     <a href="https://uodo.gov.pl" target="_blank" rel="noopener">uodo.gov.pl</a>.</p>
   </div>
 
-  <h2><span class="num">7.</span>Cookies, analityka i profilowanie</h2>
-  <p>Serwis <strong>nie zapisuje plików cookies</strong> i nie korzysta z Google Analytics ani
-  z żadnego innego narzędzia analitycznego czy reklamowego osadzonego w kodzie strony.
-  Fonty są serwowane z tego samego serwera co strona, więc jej otwarcie nie łączy Twojej
-  przeglądarki z serwerami firm trzecich.</p>
+  <h2 id="analityka"><span class="num">7.</span>Cookies, analityka i profilowanie</h2>
+  <p>Serwis <strong>nie zapisuje plików cookies</strong>, nie korzysta z Google Analytics
+  ani z narzędzi reklamowych. Fonty są serwowane z tego samego serwera co strona.</p>
+  <p><strong>Statystyki odwiedzin (Umami).</strong> Na stronie działa skrypt Umami Cloud, który przy
+  otwarciu podstrony wysyła do Umami: adres odwiedzanej podstrony (wraz z parametrami kampanii
+  w adresie, np. <code>utm_source</code>), stronę, z której przyszedłeś, rodzaj przeglądarki
+  i systemu, rozmiar ekranu i język. Liczę też kliknięcia w pobranie pliku, adres e-mail,
+  linki do mediów społecznościowych i wysłanie formularza — bez treści formularza.</p>
+  <ul>
+    <li>Umami <strong>nie zapisuje cookies ani innych danych</strong> w Twojej przeglądarce.</li>
+    <li>Adres IP jest używany chwilowo do obliczenia przybliżonej lokalizacji (kraj, region)
+        i jednorazowego identyfikatora wizyty; według dostawcy nie jest przechowywany w statystykach.</li>
+    <li>Nie łączę statystyk z danymi z formularza i nie próbuję ustalić, kim jesteś.</li>
+    <li>Jeśli Twoja przeglądarka wysyła sygnał „Do Not Track”, skrypt niczego nie wysyła.</li>
+    <li>Cel i podstawa: ocena, które treści i kanały (np. LinkedIn, Facebook) przyciągają odwiedzających —
+        art. 6 ust. 1 lit. f RODO, prawnie uzasadniony interes. Możesz wnieść sprzeciw, pisząc na
+        <a href="mailto:kontakt@tektoria.pl">kontakt@tektoria.pl</a>, albo zablokować skrypt
+        w przeglądarce — strona działa wtedy bez zmian.</li>
+    <li>Statystyki są przechowywane przez okres udostępniany przez dostawcę w moim planie (obecnie do 6 miesięcy).</li>
+  </ul>
   <p>Twoje dane nie są profilowane ani wykorzystywane do zautomatyzowanego podejmowania decyzji
   w rozumieniu art. 22 RODO.</p>
-  <p>Statystyki odwiedzin odczytuję wyłącznie z narzędzia Google Search Console, które działa
-  na poziomie wyszukiwarki i nie wymaga żadnego skryptu na stronie ani nie identyfikuje
-  poszczególnych odwiedzających.</p>
+  <p>Korzystam też z Google Search Console, które pokazuje, na jakie hasła strona wyświetla się
+  w wyszukiwarce Google. Działa po stronie wyszukiwarki, nie wymaga skryptu na stronie
+  i nie identyfikuje poszczególnych odwiedzających.</p>
 
   <h2><span class="num">8.</span>Pliki do pobrania</h2>
   <p>Darmowe skrypty pobierzesz bez rejestracji, bez podawania adresu e-mail i bez zapisywania
@@ -266,6 +291,7 @@
   <div class="inner">
     <span>TEKTORIA · oprogramowanie dla inżynierów · CAD i aplikacje dla projektantów i kierowników</span>
     <span>administrator danych: Jarosław Sarafin · kontakt@tektoria.pl</span>
+    <span>obserwuj: <a href="https://www.facebook.com/tektoria/" target="_blank" rel="noopener">Facebook TEKTORIA</a> · <a href="https://www.linkedin.com/in/jaros%C5%82aw-sarafin-8bb64197/" target="_blank" rel="noopener">LinkedIn – Jarosław Sarafin</a></span>
   </div>
 </footer>
 
