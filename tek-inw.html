@@ -85,14 +85,6 @@
             "@type": "Answer",
             "text": "Nie. Daje DXF zmian w warstwach INW-* w układzie rysunku i zestawienie dla projektanta. Rysunek poprawia osoba, która opracowuje inwentaryzację — ręcznie albo z pomocą wybranego asystenta AI, dla którego paczka zawiera plik zmian i instrukcję."
           }
-        },
-        {
-          "@type": "Question",
-          "name": "Ile kosztuje?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Cena i model licencji zostaną ustalone po pilotażu. Udział w pilotażu nie zobowiązuje do zakupu."
-          }
         }
       ]
     }
@@ -559,6 +551,14 @@
   @media (prefers-reduced-motion: reduce){
     .rv{opacity:1;transform:none;transition:none;}
   }
+
+  /* ---------- przykład z programu: dane, wynik, kontrola ---------- */
+  dl.wynik{margin:18px 0 0;display:grid;grid-template-columns:108px minmax(0,1fr);gap:0 16px;font-size:.94rem;}
+  dl.wynik dt{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--cyan);padding:12px 0 10px;border-top:1px solid var(--panel-line);}
+  dl.wynik dd{margin:0;padding:9px 0 10px;border-top:1px solid var(--panel-line);}
+  dl.wynik code{color:var(--green);font-size:.88em;}
+  dl.wynik sub{font-size:.72em;line-height:0;}
+  @media(max-width:520px){dl.wynik{grid-template-columns:1fr;}dl.wynik dt{padding-bottom:0;}dl.wynik dd{border-top:none;padding-top:3px;}}
 </style>
 <style>
   /* ---------- podstrony produktowe ---------- */
@@ -637,6 +637,23 @@
       <span>przeglądarka: iPad w terenie, laptop w biurze</span>
       <span>działa offline, dane na urządzeniu</span>
       <span>hala w filmie jest fikcyjna</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRZYKŁAD Z PROGRAMU ================= -->
+<section id="przyklad" style="border-top:1px solid var(--panel-line);padding-bottom:40px;">
+  <div class="wrap">
+    <h2 class="sec">Przykład z programu</h2>
+    <div class="prod" style="margin-top:28px;">
+      <div class="calc-video" style="margin-top:0;"><img src="img/wynik_inw.jpg" alt="TEK-INW: rozstaw osi 5–7 z rysunku 24,000 m, z pomiaru 23,950 m, różnica −50 mm" width="960" height="540" style="display:block;width:100%;height:auto;" decoding="async"></div>
+      <div>
+          <dl class="wynik">
+            <dt>wpisujesz</dt><dd>rzut DXF hali, rozstaw osi 5–7: z rysunku 24,000 m, z dalmierza 23,950 m</dd>
+            <dt>dostajesz</dt><dd>różnica <b>−50 mm</b> na planie i w zestawieniu, zdjęcia z kierunkiem ujęcia, DXF zmian do ZWCAD</dd>
+            <dt>warto wiedzieć</dt><dd>wymiar podaje dalmierz, nie aplikacja; ona pilnuje, żeby trafił we właściwe miejsce</dd>
+          </dl>
+      </div>
     </div>
   </div>
 </section>
@@ -745,8 +762,9 @@
       <div>
         <span class="save">PILOTAŻ · BEZ OPŁAT</span>
         <h3>Szukam osób, które robią inwentaryzacje</h3>
-        <p>Szukam projektantów, rzeczoznawców i inżynierów, którzy wykonują inwentaryzacje hal i budynków istniejących, i sprawdzą TEK-INW na prawdziwym obiekcie. Pilotaż jest nieodpłatny i nie zobowiązuje do zakupu. Cenę i model licencji ustalę po pilotażu.</p>
+        <p>Szukam projektantów, rzeczoznawców i inżynierów, którzy wykonują inwentaryzacje hal i budynków istniejących, i sprawdzą TEK-INW na prawdziwym obiekcie. Pilotaż jest nieodpłatny.</p>
         <p><b style="color:var(--txt);">Ważne:</b> to prototyp. Sprawdź go na projekcie przykładowym i na jednym prawdziwym rzucie, zanim oprzesz na nim termin inwentaryzacji.</p>
+        <p>Darmowa wersja do pobrania jest w przygotowaniu. <a href="index.html?produkt=inw#zamow">Powiadom mnie, gdy będzie gotowa</a>.</p>
       </div>
       <div>
         <a href="index.html?pilot=inw#zamow" class="btn btn-primary">Zgłaszam się do pilotażu</a>
@@ -760,8 +778,7 @@
 <section id="faq" style="background:var(--bg2);border-top:1px solid var(--panel-line);">
   <div class="wrap">
     <div style="text-align:center;">
-      <div class="eyebrow" style="display:inline-block;">pytania</div>
-      <h2 class="sec" style="margin-left:auto;margin-right:auto;">Zanim zapytasz</h2>
+      <h2 class="sec" style="margin-left:auto;margin-right:auto;">Pytania</h2>
     </div>
     <div class="faq">
       <details><summary>Czy zdjęcia z inwentaryzacji trafiają na serwer?</summary>
@@ -774,8 +791,6 @@
         <div class="a">Tak, po pierwszym otwarciu aplikacja działa w trybie samolotowym. Przed wyjazdem otwórz ją z ikony bez sieci i sprawdź, czy się uruchamia.</div></details>
       <details><summary>Czy aplikacja sama poprawia rysunek w ZWCAD?</summary>
         <div class="a">Nie. Daje DXF zmian w warstwach INW-* w układzie rysunku i zestawienie dla projektanta. Rysunek poprawia osoba, która opracowuje inwentaryzację — ręcznie albo z pomocą wybranego asystenta AI, dla którego paczka zawiera plik zmian i instrukcję.</div></details>
-      <details><summary>Ile kosztuje?</summary>
-        <div class="a">Cena i model licencji zostaną ustalone po pilotażu. Udział w pilotażu nie zobowiązuje do zakupu.</div></details>
     </div>
   </div>
 </section>

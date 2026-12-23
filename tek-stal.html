@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TEK-STAL – zestawienie stali z rysunku ZWCAD prosto do Excela (LISP) | TEKTORIA</title>
-<meta name="description" content="Skrypt LISP do ZWCAD: opisy elementów, automatyczne zestawienie profili z rysunku z masami, eksport bezpośrednio do Excela albo tabelka w CAD, zbiorcze zestawienie z wielu arkuszy. Cena na zapytanie.">
+<meta name="description" content="Skrypt LISP do ZWCAD: opisy elementów, automatyczne zestawienie profili z rysunku z masami, eksport bezpośrednio do Excela albo tabelka w CAD, zbiorcze zestawienie z wielu arkuszy.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tektoria.pl/tek-stal.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#0b1622">
 <meta property="og:type" content="website">
 <meta property="og:title" content="TEK-STAL – zestawienie stali z rysunku ZWCAD prosto do Excela (LISP) | TEKTORIA">
-<meta property="og:description" content="Skrypt LISP do ZWCAD: opisy elementów, automatyczne zestawienie profili z rysunku z masami, eksport bezpośrednio do Excela albo tabelka w CAD, zbiorcze zestawienie z wielu arkuszy. Cena na zapytanie.">
+<meta property="og:description" content="Skrypt LISP do ZWCAD: opisy elementów, automatyczne zestawienie profili z rysunku z masami, eksport bezpośrednio do Excela albo tabelka w CAD, zbiorcze zestawienie z wielu arkuszy.">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:url" content="https://tektoria.pl/tek-stal.html">
 <meta property="og:site_name" content="TEKTORIA">
@@ -82,38 +82,6 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Eksport do Excela wymaga Microsoft Excel na tym samym komputerze (komunikacja przez COM, bez pośrednich plików CSV). Alternatywnie TEK-STAL wygeneruje tabelkę zestawienia bezpośrednio w rysunku CAD — bez Excela."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Kiedy ruszy sprzedaż, jak zapłacę i czy dostanę fakturę?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sprzedaż jeszcze nie ruszyła — na tej stronie zbieram zapytania i uruchomię ją, gdy zbierze się ich wystarczająco dużo. Do każdej osoby, która zostawiła zapytanie, napiszę wtedy z ceną, sposobem płatności, dokumentem sprzedaży i regulaminem. Zapytanie z formularza nie jest zamówieniem, nie wiąże się z żadną płatnością i do niczego Cię nie zobowiązuje — na tym etapie nie zbieram nawet danych adresowych ani rozliczeniowych."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Czy mogę zrezygnować po zakupie?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Kupując na firmę nie masz ustawowego prawa odstąpienia od umowy — przysługuje ono konsumentom. Jako konsument masz 14 dni na odstąpienie, ale przy treściach cyfrowych dostarczanych bez nośnika materialnego prawo to wygasa, jeżeli wyraźnie zgodzisz się na natychmiastowe dostarczenie pliku i potwierdzisz, że przyjmujesz do wiadomości utratę prawa odstąpienia (art. 38 ust. 1 pkt 13 ustawy o prawach konsumenta). Dlatego zależy mi, żebyś ocenił narzędzie przed zakupem, a nie po: darmowe skrypty LISP pobierzesz bez rejestracji i bez podawania e-maila, a zrzuty i film w tej ofercie pochodzą z rzeczywiście działających programów, bez retuszu. Pełne zasady opiszę w regulaminie i umowie licencyjnej udostępnianych przed uruchomieniem sprzedaży."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Co dostaję po zakupie i jak wygląda wsparcie?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Plik programu albo skryptu, instrukcję instalacji, umowę licencyjną i imienny klucz licencyjny — wszystko pocztą elektroniczną, bez nośnika materialnego. Licencja jest bezterminowa, na jedno stanowisko, bez abonamentu. Usuwanie błędów w kupionej wersji jest po mojej stronie i nie wiąże się z dopłatą. Pytania techniczne kierujesz na kontakt@tektoria.pl — odpowiada ten sam człowiek, który napisał kod, a nie pierwsza linia wsparcia."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Ile kosztuje?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Cenę podaję w odpowiedzi na zapytanie — napisz w formularzu, którą licencję i ile stanowisk potrzebujesz. Licencja jest bezterminowa, bez abonamentu."
           }
         }
       ]
@@ -581,6 +549,14 @@
   @media (prefers-reduced-motion: reduce){
     .rv{opacity:1;transform:none;transition:none;}
   }
+
+  /* ---------- przykład z programu: dane, wynik, kontrola ---------- */
+  dl.wynik{margin:18px 0 0;display:grid;grid-template-columns:108px minmax(0,1fr);gap:0 16px;font-size:.94rem;}
+  dl.wynik dt{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--cyan);padding:12px 0 10px;border-top:1px solid var(--panel-line);}
+  dl.wynik dd{margin:0;padding:9px 0 10px;border-top:1px solid var(--panel-line);}
+  dl.wynik code{color:var(--green);font-size:.88em;}
+  dl.wynik sub{font-size:.72em;line-height:0;}
+  @media(max-width:520px){dl.wynik{grid-template-columns:1fr;}dl.wynik dt{padding-bottom:0;}dl.wynik dd{border-top:none;padding-top:3px;}}
 </style>
 <style>
   /* ---------- podstrony produktowe ---------- */
@@ -643,7 +619,7 @@
     <a href="index.html#projektowanie">‹ TEKTORIA</a>
     <a href="#opis">OPIS</a>
     <a href="#faq">FAQ</a>
-    <a href="index.html?produkt=stalja#zamow" class="cta">ZAPYTAJ O CENĘ</a>
+    <a href="index.html?produkt=stalja#zamow" class="cta">POWIADOM MNIE</a>
   </nav>
 </header>
 
@@ -654,14 +630,30 @@
     <h1>Zestawienie stali z rysunku. <span class="hl">Prosto do Excela.</span></h1>
     <p class="lead">Zestawienie profili z rysunku — z opisami elementów, zliczaniem długości i masy — eksportowane bezpośrednio do Excela przez COM. Bez pośredniego CSV, bez przepisywania ręcznego. Zbiorcze zestawienie z wielu arkuszy jednym poleceniem.</p>
     <div class="ctas">
-      <a href="index.html?produkt=stalja#zamow" class="btn btn-primary">Zapytaj o cenę</a>
+      <a href="index.html?produkt=stalja#zamow" class="btn btn-primary">Powiadom mnie o darmowej wersji</a>
       <a href="docs/Instrukcja_instalacji_TEK-STAL.pdf" class="btn btn-ghost">Instrukcja instalacji (PDF)</a>
     </div>
     <div class="hero-badges">
       <span>ZWCAD 2022 Standard i nowsze</span>
       <span>eksport do Excela albo tabelka w CAD</span>
-      <span>licencja bezterminowa, 1 stanowisko</span>
       <span>w zestawie z TEK-PROFIL jako TEK-KOMPLET</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRZYKŁAD Z PROGRAMU ================= -->
+<section id="przyklad" style="border-top:1px solid var(--panel-line);padding-bottom:40px;">
+  <div class="wrap">
+    <h2 class="sec">Przykład z programu</h2>
+    <div class="prod" style="margin-top:28px;">
+      <div class="calc-video" style="margin-top:0;"><img src="img/wynik_stal.jpg" alt="Tabelka zestawienia stali z rysunku: 8 pozycji, suma całkowita 118,74 kg" width="960" height="540" style="display:block;width:100%;height:auto;" decoding="async"></div>
+      <div>
+          <dl class="wynik">
+            <dt>wpisujesz</dt><dd>opisy elementów na rysunku, zaznaczone oknem — w przykładzie 8 pozycji, m.in. HEA140 o długości 3955 mm</dd>
+            <dt>dostajesz</dt><dd>tabelka w CAD albo w Excelu: 116,64 kg + 1,8% na spoiny = <b>118,74 kg</b></dd>
+            <dt>sprawdź sam</dt><dd>HEA140: 24,7 kg/m × 3,955 m = 97,69 kg, tak jak w pierwszym wierszu</dd>
+          </dl>
+      </div>
     </div>
   </div>
 </section>
@@ -704,12 +696,11 @@
           <li>Spójne banery wersji — zawsze wiesz, czego używasz</li>
         </ul>
         <div class="priceline">
-          <div class="price ask">Cena na zapytanie<small>licencja bezterminowa · 1 stanowisko</small></div>
-          <a href="index.html?produkt=stalja#zamow" class="btn btn-primary">Zapytaj o cenę</a>
+          <div class="price ask">Darmowa wersja w przygotowaniu</div>
+          <a href="index.html?produkt=stalja#zamow" class="btn btn-primary">Powiadom mnie o darmowej wersji</a>
         </div>
         <div class="doc-links">
           <a class="doc-link" href="docs/Instrukcja_instalacji_TEK-STAL.pdf">⬇ Instrukcja instalacji (PDF)</a>
-          <span class="doc-link doc-soon">umowa licencyjna (EULA) — wzór wysyłam na życzenie, przed zakupem</span>
         </div>
         <div class="compat">testowano na build 22.20_2023.10.12(#8730-af782e2d2ee)_x64_S</div>
       </div>
@@ -720,10 +711,7 @@
       <div>
         <span class="save">ZESTAW</span>
         <h3>TEK-KOMPLET</h3>
-        <p>TEK-PROFIL + TEK-STAL razem: wspólne menu TEKTORIA i pasek narzędzi z ikonami w ZWCAD (komenda KTMENU — raz i zostaje). Projektujesz i zestawiasz w jednym biurze? To naturalny zestaw.</p>
-      </div>
-      <div>
-        <a href="index.html?produkt=komplet#zamow" class="btn btn-primary">Zapytaj o TEK-KOMPLET</a>
+        <p>TEK-PROFIL + TEK-STAL razem: wspólne menu TEKTORIA i pasek narzędzi z ikonami w ZWCAD (komenda KTMENU — raz i zostaje).</p>
       </div>
     </div>
   </div>
@@ -731,17 +719,16 @@
 
 
 
-<!-- ================= ZAPYTANIE ================= -->
-<section id="cena" style="background:var(--bg2);border-top:1px solid var(--panel-line);">
+<!-- ================= DARMOWA WERSJA ================= -->
+<section id="darmowa-wersja" style="background:var(--bg2);border-top:1px solid var(--panel-line);">
   <div class="wrap">
     <div class="bundle" style="margin-top:0;">
       <div>
-        <span class="save">CENA NA ZAPYTANIE</span>
-        <h3>TEK-STAL sam albo w zestawie</h3>
-        <p>Zapytaj o TEK-STAL albo o TEK-KOMPLET z <a href="tek-profil.html">TEK-PROFIL</a>. Zanim zapytasz, możesz sprawdzić, jak działają skrypty TEKTORIA, na <a href="index.html#darmowe">darmowych LISP-ach</a>.</p>
+        <h3 style="margin-top:0;">Darmowa wersja TEK-STAL</h3>
+        <p>Przygotowuję okrojoną wersję, która zrobi jedną konkretną rzecz od początku do końca. Plik pojawi się na tej stronie, gdy przejdzie testy. Dziś możesz pobrać <a href="index.html#darmowe">trzy darmowe LISP-y do ZWCAD</a>.</p>
       </div>
       <div>
-        <a href="index.html?produkt=stalja#zamow" class="btn btn-primary">Zapytaj o cenę</a>
+        <a href="index.html?produkt=stalja#zamow" class="btn btn-primary">Powiadom mnie</a>
       </div>
     </div>
   </div>
@@ -751,8 +738,7 @@
 <section id="faq">
   <div class="wrap">
     <div style="text-align:center;">
-      <div class="eyebrow" style="display:inline-block;">pytania</div>
-      <h2 class="sec" style="margin-left:auto;margin-right:auto;">Zanim zapytasz</h2>
+      <h2 class="sec" style="margin-left:auto;margin-right:auto;">Pytania</h2>
     </div>
     <div class="faq">
       <details><summary>Czy skrypty działają na ZWCAD Standard, bez wersji Professional?</summary>
@@ -784,14 +770,6 @@
         <div class="a">Kod to jawny, czytelny plik tekstowy .lsp — dział IT może go zweryfikować przed wdrożeniem. Skrypt nie łączy się z internetem i nie modyfikuje systemu.</div></details>
       <details><summary>Czy eksport zestawienia wymaga zainstalowanego Excela?</summary>
         <div class="a">Eksport do Excela wymaga Microsoft Excel na tym samym komputerze (komunikacja przez COM, bez pośrednich plików CSV). Alternatywnie TEK-STAL wygeneruje tabelkę zestawienia bezpośrednio w rysunku CAD — bez Excela.</div></details>
-      <details><summary>Kiedy ruszy sprzedaż, jak zapłacę i czy dostanę fakturę?</summary>
-        <div class="a">Sprzedaż jeszcze nie ruszyła — na tej stronie zbieram zapytania i uruchomię ją, gdy zbierze się ich wystarczająco dużo. Do każdej osoby, która zostawiła zapytanie, napiszę wtedy z ceną, sposobem płatności, dokumentem sprzedaży i regulaminem. Zapytanie z formularza nie jest zamówieniem, nie wiąże się z żadną płatnością i do niczego Cię nie zobowiązuje — na tym etapie nie zbieram nawet danych adresowych ani rozliczeniowych.</div></details>
-      <details><summary>Czy mogę zrezygnować po zakupie?</summary>
-        <div class="a">Kupując na firmę nie masz ustawowego prawa odstąpienia od umowy — przysługuje ono konsumentom. Jako konsument masz 14 dni na odstąpienie, ale przy treściach cyfrowych dostarczanych bez nośnika materialnego prawo to wygasa, jeżeli wyraźnie zgodzisz się na natychmiastowe dostarczenie pliku i potwierdzisz, że przyjmujesz do wiadomości utratę prawa odstąpienia (art. 38 ust. 1 pkt 13 ustawy o prawach konsumenta). Dlatego zależy mi, żebyś ocenił narzędzie przed zakupem, a nie po: darmowe skrypty LISP pobierzesz bez rejestracji i bez podawania e-maila, a zrzuty i film w tej ofercie pochodzą z rzeczywiście działających programów, bez retuszu. Pełne zasady opiszę w regulaminie i umowie licencyjnej udostępnianych przed uruchomieniem sprzedaży.</div></details>
-      <details><summary>Co dostaję po zakupie i jak wygląda wsparcie?</summary>
-        <div class="a">Plik programu albo skryptu, instrukcję instalacji, umowę licencyjną i imienny klucz licencyjny — wszystko pocztą elektroniczną, bez nośnika materialnego. Licencja jest bezterminowa, na jedno stanowisko, bez abonamentu. Usuwanie błędów w kupionej wersji jest po mojej stronie i nie wiąże się z dopłatą. Pytania techniczne kierujesz na kontakt@tektoria.pl — odpowiada ten sam człowiek, który napisał kod, a nie pierwsza linia wsparcia.</div></details>
-      <details><summary>Ile kosztuje?</summary>
-        <div class="a">Cenę podaję w odpowiedzi na zapytanie — napisz w <a href="index.html#zamow">formularzu</a>, którą licencję i ile stanowisk potrzebujesz. Licencja jest bezterminowa, bez abonamentu.</div></details>
     </div>
   </div>
 </section>

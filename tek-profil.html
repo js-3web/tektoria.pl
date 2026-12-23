@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TEK-PROFIL – przekroje stalowe w ZWCAD z tabelką parametrów (LISP) | TEKTORIA</title>
-<meta name="description" content="Skrypt LISP do ZWCAD: 12 typów profili stalowych (IPN, IPE, HEA, HEB, HEM, UPN, kątowniki, rury, SHS, RHS) jako scalona polilinia z osiami i tabelką parametrów. Cena na zapytanie.">
+<meta name="description" content="Skrypt LISP do ZWCAD: 12 typów profili stalowych (IPN, IPE, HEA, HEB, HEM, UPN, kątowniki, rury, SHS, RHS) jako scalona polilinia z osiami i tabelką parametrów.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tektoria.pl/tek-profil.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#0b1622">
 <meta property="og:type" content="website">
 <meta property="og:title" content="TEK-PROFIL – przekroje stalowe w ZWCAD z tabelką parametrów (LISP) | TEKTORIA">
-<meta property="og:description" content="Skrypt LISP do ZWCAD: 12 typów profili stalowych (IPN, IPE, HEA, HEB, HEM, UPN, kątowniki, rury, SHS, RHS) jako scalona polilinia z osiami i tabelką parametrów. Cena na zapytanie.">
+<meta property="og:description" content="Skrypt LISP do ZWCAD: 12 typów profili stalowych (IPN, IPE, HEA, HEB, HEM, UPN, kątowniki, rury, SHS, RHS) jako scalona polilinia z osiami i tabelką parametrów.">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:url" content="https://tektoria.pl/tek-profil.html">
 <meta property="og:site_name" content="TEKTORIA">
@@ -74,38 +74,6 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Kod to jawny, czytelny plik tekstowy .lsp — dział IT może go zweryfikować przed wdrożeniem. Skrypt nie łączy się z internetem i nie modyfikuje systemu."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Kiedy ruszy sprzedaż, jak zapłacę i czy dostanę fakturę?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sprzedaż jeszcze nie ruszyła — na tej stronie zbieram zapytania i uruchomię ją, gdy zbierze się ich wystarczająco dużo. Do każdej osoby, która zostawiła zapytanie, napiszę wtedy z ceną, sposobem płatności, dokumentem sprzedaży i regulaminem. Zapytanie z formularza nie jest zamówieniem, nie wiąże się z żadną płatnością i do niczego Cię nie zobowiązuje — na tym etapie nie zbieram nawet danych adresowych ani rozliczeniowych."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Czy mogę zrezygnować po zakupie?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Kupując na firmę nie masz ustawowego prawa odstąpienia od umowy — przysługuje ono konsumentom. Jako konsument masz 14 dni na odstąpienie, ale przy treściach cyfrowych dostarczanych bez nośnika materialnego prawo to wygasa, jeżeli wyraźnie zgodzisz się na natychmiastowe dostarczenie pliku i potwierdzisz, że przyjmujesz do wiadomości utratę prawa odstąpienia (art. 38 ust. 1 pkt 13 ustawy o prawach konsumenta). Dlatego zależy mi, żebyś ocenił narzędzie przed zakupem, a nie po: darmowe skrypty LISP pobierzesz bez rejestracji i bez podawania e-maila, a zrzuty i film w tej ofercie pochodzą z rzeczywiście działających programów, bez retuszu. Pełne zasady opiszę w regulaminie i umowie licencyjnej udostępnianych przed uruchomieniem sprzedaży."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Co dostaję po zakupie i jak wygląda wsparcie?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Plik programu albo skryptu, instrukcję instalacji, umowę licencyjną i imienny klucz licencyjny — wszystko pocztą elektroniczną, bez nośnika materialnego. Licencja jest bezterminowa, na jedno stanowisko, bez abonamentu. Usuwanie błędów w kupionej wersji jest po mojej stronie i nie wiąże się z dopłatą. Pytania techniczne kierujesz na kontakt@tektoria.pl — odpowiada ten sam człowiek, który napisał kod, a nie pierwsza linia wsparcia."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Ile kosztuje?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Cenę podaję w odpowiedzi na zapytanie — napisz w formularzu, którą licencję i ile stanowisk potrzebujesz. Licencja jest bezterminowa, bez abonamentu."
           }
         }
       ]
@@ -573,6 +541,14 @@
   @media (prefers-reduced-motion: reduce){
     .rv{opacity:1;transform:none;transition:none;}
   }
+
+  /* ---------- przykład z programu: dane, wynik, kontrola ---------- */
+  dl.wynik{margin:18px 0 0;display:grid;grid-template-columns:108px minmax(0,1fr);gap:0 16px;font-size:.94rem;}
+  dl.wynik dt{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--cyan);padding:12px 0 10px;border-top:1px solid var(--panel-line);}
+  dl.wynik dd{margin:0;padding:9px 0 10px;border-top:1px solid var(--panel-line);}
+  dl.wynik code{color:var(--green);font-size:.88em;}
+  dl.wynik sub{font-size:.72em;line-height:0;}
+  @media(max-width:520px){dl.wynik{grid-template-columns:1fr;}dl.wynik dt{padding-bottom:0;}dl.wynik dd{border-top:none;padding-top:3px;}}
 </style>
 <style>
   /* ---------- podstrony produktowe ---------- */
@@ -635,7 +611,7 @@
     <a href="index.html#projektowanie">‹ TEKTORIA</a>
     <a href="#opis">OPIS</a>
     <a href="#faq">FAQ</a>
-    <a href="index.html?produkt=profil#zamow" class="cta">ZAPYTAJ O CENĘ</a>
+    <a href="index.html?produkt=profil#zamow" class="cta">POWIADOM MNIE</a>
   </nav>
 </header>
 
@@ -643,17 +619,33 @@
 <section class="shero cadgrid">
   <div class="wrap">
     <div class="eyebrow">TEK-PROFIL · skrypt LISP do ZWCAD · biblioteka przekrojów stalowych</div>
-    <h1>Przekrój stalowy w kilkanaście sekund. <span class="hl">Z osiami i tabelką parametrów.</span></h1>
+    <h1>Przekrój stalowy z okna dialogowego. <span class="hl">Z osiami i tabelką parametrów.</span></h1>
     <p class="lead">Wybierasz typ i rozmiar z okna dialogowego, wskazujesz punkt — na rysunku ląduje gotowy przekrój jako jedna scalona polilinia, z osiami i tabelką parametrów. Geometria z zaokrągleniami wg normy, nie przybliżenia.</p>
     <div class="ctas">
-      <a href="index.html?produkt=profil#zamow" class="btn btn-primary">Zapytaj o cenę</a>
+      <a href="index.html?produkt=profil#zamow" class="btn btn-primary">Powiadom mnie o darmowej wersji</a>
       <a href="docs/Instrukcja_instalacji_TEK-PROFIL.pdf" class="btn btn-ghost">Instrukcja instalacji (PDF)</a>
     </div>
     <div class="hero-badges">
       <span>ZWCAD 2022 Standard i nowsze</span>
       <span>jeden plik .lsp, bez zależności</span>
-      <span>licencja bezterminowa, 1 stanowisko</span>
       <span>w zestawie z TEK-STAL jako TEK-KOMPLET</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRZYKŁAD Z PROGRAMU ================= -->
+<section id="przyklad" style="border-top:1px solid var(--panel-line);padding-bottom:40px;">
+  <div class="wrap">
+    <h2 class="sec">Przykład z programu</h2>
+    <div class="prod" style="margin-top:28px;">
+      <div class="calc-video" style="margin-top:0;"><img src="img/wynik_profil.jpg" alt="Okno TEK-PROFIL w ZWCAD z wybranym profilem HEB 220 i skalą 1:10" width="960" height="540" style="display:block;width:100%;height:auto;" decoding="async"></div>
+      <div>
+          <dl class="wynik">
+            <dt>wpisujesz</dt><dd>polecenie <code>PROFIL</code>, typ HEB, rozmiar 220, skala 1:10, punkt wstawienia</dd>
+            <dt>dostajesz</dt><dd>przekrój HEB 220 jako jedna polilinia z zaokrągleniami, osie i tabelka A, G, I, W, i na osobnych warstwach</dd>
+            <dt>sprawdź sam</dt><dd>z wymiarów normowych HEB 220 (t<sub>w</sub> = 9,5, t<sub>f</sub> = 16, r = 18 mm) wychodzi A = 91,0 cm² — porównaj z tabelką</dd>
+          </dl>
+      </div>
     </div>
   </div>
 </section>
@@ -664,7 +656,7 @@
     <div class="prod">
       <div class="rv">
         <span class="cmd-chip">Polecenie: PROFIL / PS</span>
-        <h3>Przekrój w 12 sekund zamiast 12 minut</h3>
+        <h3>Typ, rozmiar, punkt wstawienia</h3>
         <div class="file">tek-profil.lsp · v4.11</div>
         <ul class="feats">
           <li>12 typów: IPN, IPE, HEA, HEB, HEM, UPN, kątowniki równo- i nierównoramienne, teowniki, rury okrągłe, SHS, RHS, płaskowniki, pręty</li>
@@ -674,12 +666,11 @@
           <li>Jeden plik .lsp — bez zależności zewnętrznych</li>
         </ul>
         <div class="priceline">
-          <div class="price ask">Cena na zapytanie<small>licencja bezterminowa · 1 stanowisko</small></div>
-          <a href="index.html?produkt=profil#zamow" class="btn btn-primary">Zapytaj o cenę</a>
+          <div class="price ask">Darmowa wersja w przygotowaniu</div>
+          <a href="index.html?produkt=profil#zamow" class="btn btn-primary">Powiadom mnie o darmowej wersji</a>
         </div>
         <div class="doc-links">
           <a class="doc-link" href="docs/Instrukcja_instalacji_TEK-PROFIL.pdf">⬇ Instrukcja instalacji (PDF)</a>
-          <span class="doc-link doc-soon">umowa licencyjna (EULA) — wzór wysyłam na życzenie, przed zakupem</span>
         </div>
         <div class="compat">testowano na build 22.20_2023.10.12(#8730-af782e2d2ee)_x64_S</div>
       </div>
@@ -708,17 +699,16 @@
 </section>
 
 
-<!-- ================= ZAPYTANIE ================= -->
-<section id="cena" style="background:var(--bg2);border-top:1px solid var(--panel-line);">
+<!-- ================= DARMOWA WERSJA ================= -->
+<section id="darmowa-wersja" style="background:var(--bg2);border-top:1px solid var(--panel-line);">
   <div class="wrap">
     <div class="bundle" style="margin-top:0;">
       <div>
-        <span class="save">CENA NA ZAPYTANIE</span>
-        <h3>TEK-PROFIL sam albo w zestawie</h3>
-        <p>Zapytaj o TEK-PROFIL albo o TEK-KOMPLET — TEK-PROFIL i <a href="tek-stal.html">TEK-STAL</a> razem, ze wspólnym menu i paskiem narzędzi w ZWCAD. Zanim zapytasz, możesz sprawdzić, jak działają skrypty TEKTORIA, na <a href="index.html#darmowe">darmowych LISP-ach</a>.</p>
+        <h3 style="margin-top:0;">Darmowa wersja TEK-PROFIL</h3>
+        <p>Przygotowuję okrojoną wersję, która zrobi jedną konkretną rzecz od początku do końca. Plik pojawi się na tej stronie, gdy przejdzie testy. Dziś możesz pobrać <a href="index.html#darmowe">trzy darmowe LISP-y do ZWCAD</a>.</p>
       </div>
       <div>
-        <a href="index.html?produkt=profil#zamow" class="btn btn-primary">Zapytaj o cenę</a>
+        <a href="index.html?produkt=profil#zamow" class="btn btn-primary">Powiadom mnie</a>
       </div>
     </div>
   </div>
@@ -728,8 +718,7 @@
 <section id="faq">
   <div class="wrap">
     <div style="text-align:center;">
-      <div class="eyebrow" style="display:inline-block;">pytania</div>
-      <h2 class="sec" style="margin-left:auto;margin-right:auto;">Zanim zapytasz</h2>
+      <h2 class="sec" style="margin-left:auto;margin-right:auto;">Pytania</h2>
     </div>
     <div class="faq">
       <details><summary>Czy skrypty działają na ZWCAD Standard, bez wersji Professional?</summary>
@@ -759,14 +748,6 @@
         </div></details>
       <details><summary>Czy plik LISP jest bezpieczny dla firmowego komputera?</summary>
         <div class="a">Kod to jawny, czytelny plik tekstowy .lsp — dział IT może go zweryfikować przed wdrożeniem. Skrypt nie łączy się z internetem i nie modyfikuje systemu.</div></details>
-      <details><summary>Kiedy ruszy sprzedaż, jak zapłacę i czy dostanę fakturę?</summary>
-        <div class="a">Sprzedaż jeszcze nie ruszyła — na tej stronie zbieram zapytania i uruchomię ją, gdy zbierze się ich wystarczająco dużo. Do każdej osoby, która zostawiła zapytanie, napiszę wtedy z ceną, sposobem płatności, dokumentem sprzedaży i regulaminem. Zapytanie z formularza nie jest zamówieniem, nie wiąże się z żadną płatnością i do niczego Cię nie zobowiązuje — na tym etapie nie zbieram nawet danych adresowych ani rozliczeniowych.</div></details>
-      <details><summary>Czy mogę zrezygnować po zakupie?</summary>
-        <div class="a">Kupując na firmę nie masz ustawowego prawa odstąpienia od umowy — przysługuje ono konsumentom. Jako konsument masz 14 dni na odstąpienie, ale przy treściach cyfrowych dostarczanych bez nośnika materialnego prawo to wygasa, jeżeli wyraźnie zgodzisz się na natychmiastowe dostarczenie pliku i potwierdzisz, że przyjmujesz do wiadomości utratę prawa odstąpienia (art. 38 ust. 1 pkt 13 ustawy o prawach konsumenta). Dlatego zależy mi, żebyś ocenił narzędzie przed zakupem, a nie po: darmowe skrypty LISP pobierzesz bez rejestracji i bez podawania e-maila, a zrzuty i film w tej ofercie pochodzą z rzeczywiście działających programów, bez retuszu. Pełne zasady opiszę w regulaminie i umowie licencyjnej udostępnianych przed uruchomieniem sprzedaży.</div></details>
-      <details><summary>Co dostaję po zakupie i jak wygląda wsparcie?</summary>
-        <div class="a">Plik programu albo skryptu, instrukcję instalacji, umowę licencyjną i imienny klucz licencyjny — wszystko pocztą elektroniczną, bez nośnika materialnego. Licencja jest bezterminowa, na jedno stanowisko, bez abonamentu. Usuwanie błędów w kupionej wersji jest po mojej stronie i nie wiąże się z dopłatą. Pytania techniczne kierujesz na kontakt@tektoria.pl — odpowiada ten sam człowiek, który napisał kod, a nie pierwsza linia wsparcia.</div></details>
-      <details><summary>Ile kosztuje?</summary>
-        <div class="a">Cenę podaję w odpowiedzi na zapytanie — napisz w <a href="index.html#zamow">formularzu</a>, którą licencję i ile stanowisk potrzebujesz. Licencja jest bezterminowa, bez abonamentu.</div></details>
     </div>
   </div>
 </section>

@@ -85,14 +85,6 @@
             "@type": "Answer",
             "text": "Po wygaśnięciu klucza zostają odczyt, raporty i eksport, a edycja, import i odtwarzanie kopii są zablokowane. Dane nie są usuwane. Możesz zakończyć testy w każdej chwili, zachować eksport i odinstalować program."
           }
-        },
-        {
-          "@type": "Question",
-          "name": "Ile kosztuje?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Cena i model licencji zostaną ustalone po pilotażu. Udział w pilotażu nie zobowiązuje do zakupu."
-          }
         }
       ]
     }
@@ -560,6 +552,14 @@
   @media (prefers-reduced-motion: reduce){
     .rv{opacity:1;transform:none;transition:none;}
   }
+
+  /* ---------- przykład z programu: dane, wynik, kontrola ---------- */
+  dl.wynik{margin:18px 0 0;display:grid;grid-template-columns:108px minmax(0,1fr);gap:0 16px;font-size:.94rem;}
+  dl.wynik dt{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--cyan);padding:12px 0 10px;border-top:1px solid var(--panel-line);}
+  dl.wynik dd{margin:0;padding:9px 0 10px;border-top:1px solid var(--panel-line);}
+  dl.wynik code{color:var(--green);font-size:.88em;}
+  dl.wynik sub{font-size:.72em;line-height:0;}
+  @media(max-width:520px){dl.wynik{grid-template-columns:1fr;}dl.wynik dt{padding-bottom:0;}dl.wynik dd{border-top:none;padding-top:3px;}}
 </style>
 <style>
   /* ---------- podstrony produktowe ---------- */
@@ -638,6 +638,23 @@
       <span>Windows x64 · jedna osoba, jedno stanowisko</span>
       <span>działa lokalnie, bez chmury</span>
       <span>firmy i budowa w filmie są fikcyjne</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRZYKŁAD Z PROGRAMU ================= -->
+<section id="przyklad" style="border-top:1px solid var(--panel-line);padding-bottom:40px;">
+  <div class="wrap">
+    <h2 class="sec">Przykład z programu</h2>
+    <div class="prod" style="margin-top:28px;">
+      <div class="calc-video" style="margin-top:0;"><img src="img/wynik_bhp.jpg" alt="Przegląd budowy w TEK-BHP: 3 podwykonawców, 3 wymagają uzupełnienia, 0 kompletnych" width="960" height="540" style="display:block;width:100%;height:auto;" decoding="async"></div>
+      <div>
+          <dl class="wynik">
+            <dt>wpisujesz</dt><dd>trzy fikcyjne firmy z arkusza Excel: konstrukcje, elektryka, dach</dd>
+            <dt>dostajesz</dt><dd>3 firmy, 3 do uzupełnienia, 0 kompletnych; braki wypisane osobno dla każdej firmy</dd>
+            <dt>warto wiedzieć</dt><dd><a href="docs/TEK-BHP_przyklad_IBWR_dane_fikcyjne.pdf">przykładowa IBWR z programu (PDF, 6 stron)</a></dd>
+          </dl>
+      </div>
     </div>
   </div>
 </section>
@@ -745,7 +762,8 @@
       <div>
         <span class="save">PILOTAŻ · BEZ OPŁAT</span>
         <h3>Sprawdź w swoim biurze budowy</h3>
-        <p>Szukam kierowników budów i małych biur budowy, które przetestują TEK-BHP na kilku podwykonawcach. Pilotaż jest nieodpłatny, nie zobowiązuje do zakupu przyszłej wersji i nie przedłuża się odpłatnie. Opinie są mile widziane, ale nie są warunkiem udziału.</p>
+        <p>Szukam kierowników budów i małych biur budowy, które przetestują TEK-BHP na kilku podwykonawcach. Pilotaż jest nieodpłatny. Opinie są mile widziane, ale nie są warunkiem udziału.</p>
+        <p>Darmowa wersja do pobrania jest w przygotowaniu. <a href="index.html?produkt=bhp#zamow">Powiadom mnie, gdy będzie gotowa</a>.</p>
       </div>
       <div>
         <a href="index.html?pilot=bhp#zamow" class="btn btn-primary">Zgłaszam się do pilotażu</a>
@@ -759,8 +777,7 @@
 <section id="faq" style="background:var(--bg2);border-top:1px solid var(--panel-line);">
   <div class="wrap">
     <div style="text-align:center;">
-      <div class="eyebrow" style="display:inline-block;">pytania</div>
-      <h2 class="sec" style="margin-left:auto;margin-right:auto;">Zanim zapytasz</h2>
+      <h2 class="sec" style="margin-left:auto;margin-right:auto;">Pytania</h2>
     </div>
     <div class="faq">
       <details><summary>Czy TEK-BHP „zatwierdza” dokumenty podwykonawców?</summary>
@@ -773,8 +790,6 @@
         <div class="a">W wersji beta nie: to jedna osoba na jednym stanowisku Windows. Pracę zespołową rozważę po pilotażu, jeśli pokaże, że jest potrzebna.</div></details>
       <details><summary>Co się stanie po zakończeniu testów?</summary>
         <div class="a">Po wygaśnięciu klucza zostają odczyt, raporty i eksport, a edycja, import i odtwarzanie kopii są zablokowane. Dane nie są usuwane. Możesz zakończyć testy w każdej chwili, zachować eksport i odinstalować program.</div></details>
-      <details><summary>Ile kosztuje?</summary>
-        <div class="a">Cena i model licencji zostaną ustalone po pilotażu. Udział w pilotażu nie zobowiązuje do zakupu.</div></details>
     </div>
   </div>
 </section>

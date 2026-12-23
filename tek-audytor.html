@@ -93,14 +93,6 @@
             "@type": "Answer",
             "text": "Obszary kontroli w modułach opracował autor programu — inżynier budownictwa z uprawnieniami konstrukcyjno-budowlanymi i praktyką na budowach hal. W programie jest zakładka z aktami prawnymi i normami używanymi w promptach, ze statusem weryfikacji każdej pozycji i datą przyjętego stanu prawnego. Przepisy się zmieniają — przed użyciem raportu wobec osób trzecich sprawdź aktualność aktów w ISAP i norm w PKN."
           }
-        },
-        {
-          "@type": "Question",
-          "name": "Ile kosztuje?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Cena i model licencji zostaną ustalone po pilotażu. Udział w pilotażu nie zobowiązuje do zakupu. Koszt asystenta AI, z którego korzystasz, nie jest częścią aplikacji."
-          }
         }
       ]
     }
@@ -568,6 +560,14 @@
   @media (prefers-reduced-motion: reduce){
     .rv{opacity:1;transform:none;transition:none;}
   }
+
+  /* ---------- przykład z programu: dane, wynik, kontrola ---------- */
+  dl.wynik{margin:18px 0 0;display:grid;grid-template-columns:108px minmax(0,1fr);gap:0 16px;font-size:.94rem;}
+  dl.wynik dt{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--cyan);padding:12px 0 10px;border-top:1px solid var(--panel-line);}
+  dl.wynik dd{margin:0;padding:9px 0 10px;border-top:1px solid var(--panel-line);}
+  dl.wynik code{color:var(--green);font-size:.88em;}
+  dl.wynik sub{font-size:.72em;line-height:0;}
+  @media(max-width:520px){dl.wynik{grid-template-columns:1fr;}dl.wynik dt{padding-bottom:0;}dl.wynik dd{border-top:none;padding-top:3px;}}
 </style>
 <style>
   /* ---------- podstrony produktowe ---------- */
@@ -646,6 +646,23 @@
       <span>Windows 10 / 11 (64-bit) albo przeglądarka</span>
       <span>działa lokalnie, bez połączenia z internetem</span>
       <span>dokument w filmie jest fikcyjny</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRZYKŁAD Z PROGRAMU ================= -->
+<section id="przyklad" style="border-top:1px solid var(--panel-line);padding-bottom:40px;">
+  <div class="wrap">
+    <h2 class="sec">Przykład z programu</h2>
+    <div class="prod" style="margin-top:28px;">
+      <div class="calc-video" style="margin-top:0;"><img src="img/wynik_audytor.jpg" alt="Tabela 12 uwag w TEK-AUDYTOR z wagami od informacyjnej do krytycznej" width="960" height="540" style="display:block;width:100%;height:auto;" decoding="async"></div>
+      <div>
+          <dl class="wynik">
+            <dt>wpisujesz</dt><dd>fikcyjna opinia geotechniczna z zasłoniętymi danymi i odpowiedź asystenta AI w Excelu</dd>
+            <dt>dostajesz</dt><dd>12 uwag: 1 krytyczna, 3 wysokie, 5 średnich, 2 niskie, 1 informacyjna</dd>
+            <dt>warto wiedzieć</dt><dd>uwaga krytyczna z przykładu: woda na 1,6–1,9 m, a posadowienie stóp na 2,2 m, bez słowa o odwodnieniu</dd>
+          </dl>
+      </div>
     </div>
   </div>
 </section>
@@ -781,8 +798,9 @@
       <div>
         <span class="save">PILOTAŻ · BEZ OPŁAT</span>
         <h3>Szukam osób do testów</h3>
-        <p>Szukam kierowników budów, inżynierów przygotowania ofert i projektantów, którzy sprawdzą TEK-AUDYTOR na własnej dokumentacji i powiedzą, co działa, a co przeszkadza. Pilotaż jest nieodpłatny i nie zobowiązuje do zakupu. Cenę i model licencji ustalę po pilotażu.</p>
+        <p>Szukam kierowników budów, inżynierów przygotowania ofert i projektantów, którzy sprawdzą TEK-AUDYTOR na własnej dokumentacji i powiedzą, co działa, a co przeszkadza. Pilotaż jest nieodpłatny.</p>
         <p><b style="color:var(--txt);">Ważne:</b> zanim przekażesz jakikolwiek dokument do AI, upewnij się, że pozwala na to umowa z inwestorem i zasady Twojej firmy.</p>
+        <p>Darmowa wersja do pobrania jest w przygotowaniu. <a href="index.html?produkt=audytor#zamow">Powiadom mnie, gdy będzie gotowa</a>.</p>
       </div>
       <div>
         <a href="index.html?pilot=audytor#zamow" class="btn btn-primary">Zgłaszam się do pilotażu</a>
@@ -796,8 +814,7 @@
 <section id="faq">
   <div class="wrap">
     <div style="text-align:center;">
-      <div class="eyebrow" style="display:inline-block;">pytania</div>
-      <h2 class="sec" style="margin-left:auto;margin-right:auto;">Zanim zapytasz</h2>
+      <h2 class="sec" style="margin-left:auto;margin-right:auto;">Pytania</h2>
     </div>
     <div class="faq">
       <details><summary>Czy aplikacja wysyła moje dokumenty do AI?</summary>
@@ -812,8 +829,6 @@
         <div class="a">Słabo. Po anonimizacji strony są obrazami, więc AI czyta je „wzrokiem”: drobny tekst, wymiary i zbrojenie bywają odczytane niedokładnie. Narzędzie najlepiej sprawdza się na dokumentach tekstowych — opiniach, opisach technicznych, umowach. Dla nich możesz dołączyć osobny plik z tekstem bez zasłoniętych fragmentów.</div></details>
       <details><summary>Skąd pochodzą listy kontrolne i podstawy prawne?</summary>
         <div class="a">Obszary kontroli w modułach opracował autor programu — inżynier budownictwa z uprawnieniami konstrukcyjno-budowlanymi i praktyką na budowach hal. W programie jest zakładka z aktami prawnymi i normami używanymi w promptach, ze statusem weryfikacji każdej pozycji i datą przyjętego stanu prawnego. Przepisy się zmieniają — przed użyciem raportu wobec osób trzecich sprawdź aktualność aktów w ISAP i norm w PKN.</div></details>
-      <details><summary>Ile kosztuje?</summary>
-        <div class="a">Cena i model licencji zostaną ustalone po pilotażu. Udział w pilotażu nie zobowiązuje do zakupu. Koszt asystenta AI, z którego korzystasz, nie jest częścią aplikacji.</div></details>
     </div>
   </div>
 </section>

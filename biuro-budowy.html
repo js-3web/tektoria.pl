@@ -96,14 +96,6 @@
         },
         {
           "@type": "Question",
-          "name": "Ile kosztuje?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Cena i model licencji zostaną ustalone po pilotażu. Wersja jednostanowiskowa i zespołowa mogą mieć inny model, bo zespołowa wymaga serwera, który kosztuje co miesiąc. Udział w pilotażu nie zobowiązuje do zakupu."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "Kto to robi?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -576,6 +568,14 @@
   @media (prefers-reduced-motion: reduce){
     .rv{opacity:1;transform:none;transition:none;}
   }
+
+  /* ---------- przykład z programu: dane, wynik, kontrola ---------- */
+  dl.wynik{margin:18px 0 0;display:grid;grid-template-columns:108px minmax(0,1fr);gap:0 16px;font-size:.94rem;}
+  dl.wynik dt{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--cyan);padding:12px 0 10px;border-top:1px solid var(--panel-line);}
+  dl.wynik dd{margin:0;padding:9px 0 10px;border-top:1px solid var(--panel-line);}
+  dl.wynik code{color:var(--green);font-size:.88em;}
+  dl.wynik sub{font-size:.72em;line-height:0;}
+  @media(max-width:520px){dl.wynik{grid-template-columns:1fr;}dl.wynik dt{padding-bottom:0;}dl.wynik dd{border-top:none;padding-top:3px;}}
 </style>
 <style>
   /* ---------- podstrony produktowe ---------- */
@@ -654,6 +654,23 @@
       <span>budowy hal magazynowych i przemysłowych</span>
       <span>przeglądarka Edge / Chrome + telefon</span>
       <span>dane na Twoim komputerze</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRZYKŁAD Z PROGRAMU ================= -->
+<section id="przyklad" style="border-top:1px solid var(--panel-line);padding-bottom:40px;">
+  <div class="wrap">
+    <h2 class="sec">Przykład z programu</h2>
+    <div class="prod" style="margin-top:28px;">
+      <div class="calc-video" style="margin-top:0;"><img src="img/wynik_biuro.jpg" alt="Raport uwag z TEK-BIURO BUDOWY z wycinkiem rzutu i znacznikiem U-002" width="960" height="540" style="display:block;width:100%;height:auto;" decoding="async"></div>
+      <div>
+          <dl class="wynik">
+            <dt>wpisujesz</dt><dd>punkt na rzucie przy osi D-6 i opis: „otwór technologiczny w posadzce niezabezpieczony”</dd>
+            <dt>dostajesz</dt><dd>uwaga U-002 z kategorią BHP, terminem 28.09.2026 i wycinkiem rzutu w raporcie PDF dla firmy</dd>
+            <dt>warto wiedzieć</dt><dd>dane zostają w przeglądarce i w folderze na Twoim komputerze</dd>
+          </dl>
+      </div>
     </div>
   </div>
 </section>
@@ -770,6 +787,7 @@
         <p>Szukam kierowników budów hal, którzy przez kilka tygodni poprowadzą w TEK-BIURO uwagi z obchodów i raporty dzienne. Porównamy, jak wygląda ta praca z aplikacją i bez niej.</p>
         <p><b style="color:var(--txt);">Co dostajesz:</b> aplikację na czas pilotażu bez opłat i wpływ na to, co zostanie zrobione w pierwszej kolejności.<br>
         <b style="color:var(--txt);">Czego potrzebuję:</b> krótkiej notatki co tydzień — co działa, co przeszkadza — oraz zgody Twojego pracodawcy na testy, bo aplikacja pracuje na dokumentacji budowy.</p>
+        <p>Darmowa wersja do pobrania jest w przygotowaniu. <a href="index.html?produkt=biuro#zamow">Powiadom mnie, gdy będzie gotowa</a>.</p>
       </div>
       <div>
         <a href="index.html?pilot=biuro#zamow" class="btn btn-primary">Zgłaszam budowę</a>
@@ -783,8 +801,7 @@
 <section id="faq">
   <div class="wrap">
     <div style="text-align:center;">
-      <div class="eyebrow" style="display:inline-block;">pytania</div>
-      <h2 class="sec" style="margin-left:auto;margin-right:auto;">Zanim zapytasz</h2>
+      <h2 class="sec" style="margin-left:auto;margin-right:auto;">Pytania</h2>
     </div>
     <div class="faq">
       <details><summary>Czy to zastępuje dziennik budowy?</summary>
@@ -799,8 +816,6 @@
         <div class="a">Nie. Asystent przygotowuje polecenie, które wklejasz do narzędzia AI, z którego już korzystasz — także darmowego. Bez AI wszystkie moduły też działają; tracisz tylko podpowiedzi przy protokołach i raportach. Zanim wkleisz cokolwiek do zewnętrznego AI, sprawdź zasady swojej firmy.</div></details>
       <details><summary>Czy działa na telefonie?</summary>
         <div class="a">Tak, w przeglądarce telefonu (układ mobilny, aparat). W obecnej wersji dane z telefonu przenosisz na komputer kopią. Synchronizacja przyjdzie z wersją zespołową.</div></details>
-      <details><summary>Ile kosztuje?</summary>
-        <div class="a">Cena i model licencji zostaną ustalone po pilotażu. Wersja jednostanowiskowa i zespołowa mogą mieć inny model, bo zespołowa wymaga serwera, który kosztuje co miesiąc. Udział w pilotażu nie zobowiązuje do zakupu.</div></details>
       <details><summary>Kto to robi?</summary>
         <div class="a">Jarosław Sarafin — inżynier budownictwa z uprawnieniami konstrukcyjno-budowlanymi bez ograniczeń, od ok. 8 lat na budowach hal przemysłowych i logistycznych. Ten sam autor co pozostałe narzędzia TEKTORIA.</div></details>
     </div>

@@ -85,14 +85,6 @@
             "@type": "Answer",
             "text": "Tak, po pierwszym zalogowaniu i pobraniu danych możesz dodawać zdjęcia i uwagi bez internetu. Zmiany zostaną wysłane po powrocie sieci. Analiza AI, usuwanie z koszem i synchronizacja wymagają połączenia."
           }
-        },
-        {
-          "@type": "Question",
-          "name": "Ile kosztuje?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Cena i model licencji zostaną ustalone po pilotażu. Udział w pilotażu nie zobowiązuje do zakupu."
-          }
         }
       ]
     }
@@ -559,6 +551,14 @@
   @media (prefers-reduced-motion: reduce){
     .rv{opacity:1;transform:none;transition:none;}
   }
+
+  /* ---------- przykład z programu: dane, wynik, kontrola ---------- */
+  dl.wynik{margin:18px 0 0;display:grid;grid-template-columns:108px minmax(0,1fr);gap:0 16px;font-size:.94rem;}
+  dl.wynik dt{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--cyan);padding:12px 0 10px;border-top:1px solid var(--panel-line);}
+  dl.wynik dd{margin:0;padding:9px 0 10px;border-top:1px solid var(--panel-line);}
+  dl.wynik code{color:var(--green);font-size:.88em;}
+  dl.wynik sub{font-size:.72em;line-height:0;}
+  @media(max-width:520px){dl.wynik{grid-template-columns:1fr;}dl.wynik dt{padding-bottom:0;}dl.wynik dd{border-top:none;padding-top:3px;}}
 </style>
 <style>
   /* ---------- podstrony produktowe ---------- */
@@ -637,6 +637,23 @@
       <span>przeglądarka: telefon i komputer</span>
       <span>konto online z synchronizacją</span>
       <span>dane w filmie są przykładowe</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRZYKŁAD Z PROGRAMU ================= -->
+<section id="przyklad" style="border-top:1px solid var(--panel-line);padding-bottom:40px;">
+  <div class="wrap">
+    <h2 class="sec">Przykład z programu</h2>
+    <div class="prod" style="margin-top:28px;">
+      <div class="calc-video" style="margin-top:0;"><img src="img/wynik_raport.jpg" alt="Raport PDF z TEK-RAPORT z listą uwag dla jednego podwykonawcy" width="960" height="540" style="display:block;width:100%;height:auto;" decoding="async"></div>
+      <div>
+          <dl class="wynik">
+            <dt>wpisujesz</dt><dd>zdjęcie słupa, „Hala A, oś B/8”, notatka o ubytku otuliny, firma, termin 12.11.2026</dd>
+            <dt>dostajesz</dt><dd>PDF z numerem TR/2026/003 z uwagami tylko dla tej firmy i gotowy mail z załącznikiem</dd>
+            <dt>warto wiedzieć</dt><dd>PDF i mail pojawiają się dopiero po Twoim zatwierdzeniu uwag; nic nie wysyła się samo</dd>
+          </dl>
+      </div>
     </div>
   </div>
 </section>
@@ -746,8 +763,9 @@
       <div>
         <span class="save">PILOTAŻ · BEZ OPŁAT</span>
         <h3>Szukam kierowników budów do testów</h3>
-        <p>Szukam kierowników budów, inżynierów budowy i inspektorów nadzoru, którzy poprowadzą w TEK-RAPORT kilka prawdziwych obchodów i powiedzą, co oszczędza czas, a co przeszkadza. Pilotaż jest nieodpłatny, odbywa się na zaproszenie i nie zobowiązuje do zakupu. Cenę i model licencji ustalę po pilotażu.</p>
+        <p>Szukam kierowników budów, inżynierów budowy i inspektorów nadzoru, którzy poprowadzą w TEK-RAPORT kilka prawdziwych obchodów i powiedzą, co oszczędza czas, a co przeszkadza. Pilotaż jest nieodpłatny i odbywa się na zaproszenie.</p>
         <p><b style="color:var(--txt);">Ważne:</b> zanim wprowadzisz zdjęcia z budowy do aplikacji online, sprawdź, czy pozwalają na to zasady Twojej firmy i umowa z inwestorem.</p>
+        <p>Darmowa wersja do pobrania jest w przygotowaniu. <a href="index.html?produkt=raport#zamow">Powiadom mnie, gdy będzie gotowa</a>.</p>
       </div>
       <div>
         <a href="index.html?pilot=raport#zamow" class="btn btn-primary">Zgłaszam się do pilotażu</a>
@@ -761,8 +779,7 @@
 <section id="faq" style="background:var(--bg2);border-top:1px solid var(--panel-line);">
   <div class="wrap">
     <div style="text-align:center;">
-      <div class="eyebrow" style="display:inline-block;">pytania</div>
-      <h2 class="sec" style="margin-left:auto;margin-right:auto;">Zanim zapytasz</h2>
+      <h2 class="sec" style="margin-left:auto;margin-right:auto;">Pytania</h2>
     </div>
     <div class="faq">
       <details><summary>Czy zdjęcia z budowy trafiają do AI?</summary>
@@ -775,8 +792,6 @@
         <div class="a">Nie. To materiał roboczy do korespondencji z podwykonawcami. Nie jest wpisem do dziennika budowy, protokołem odbioru ani wezwaniem w rozumieniu umowy o roboty budowlane.</div></details>
       <details><summary>Czy działa bez zasięgu?</summary>
         <div class="a">Tak, po pierwszym zalogowaniu i pobraniu danych możesz dodawać zdjęcia i uwagi bez internetu. Zmiany zostaną wysłane po powrocie sieci. Analiza AI, usuwanie z koszem i synchronizacja wymagają połączenia.</div></details>
-      <details><summary>Ile kosztuje?</summary>
-        <div class="a">Cena i model licencji zostaną ustalone po pilotażu. Udział w pilotażu nie zobowiązuje do zakupu.</div></details>
     </div>
   </div>
 </section>
