@@ -46,10 +46,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Czy skrypty działają na ZWCAD Standard, bez wersji Professional?",
+          "name": "W jakiej wersji ZWCAD skrypt był testowany?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tak. Oba skrypty to czysty LISP bez modułów binarnych (ARX/ZRX), dlatego działają już na ZWCAD Standard. Testowane na ZWCAD 2022 Standard, build 22.20_2023.10.12."
+            "text": "W ZWCAD 2022 Professional, build 22.20_2023.10.12. Skrypt to czysty LISP bez modułów binarnych (ARX/ZRX). W wersji Standard albo w innym wydaniu wypróbuj go najpierw na pustym rysunku."
           }
         },
         {
@@ -57,7 +57,7 @@
           "name": "Czy zadziałają w AutoCAD lub innym CAD?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Skrypty są pisane i testowane pod ZWCAD. Większość kodu to standardowy AutoLISP, ale poprawność działania gwarantuję wyłącznie w ZWCAD 2022 i nowszych."
+            "text": "Skrypt jest pisany pod ZWCAD i tylko tam testowany. W innych programach nie gwarantuję, że zadziała."
           }
         },
         {
@@ -65,7 +65,7 @@
           "name": "Jak wygląda instalacja?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Jeden plik .lsp wczytywany poleceniem APPLOAD. Do każdego skryptu dołączona jest instrukcja PDF krok po kroku, w tym dodanie do autostartu ZWCAD. Tak to wygląda: ‹ 1 / 6 ⏸ ›"
+            "text": "Jeden plik .lsp wczytywany poleceniem APPLOAD. W tym samym oknie Startup Suite doda go do autostartu ZWCAD. Tak to wygląda: ‹ 1 / 6 ⏸ ›"
           }
         },
         {
@@ -619,7 +619,7 @@
     <a href="index.html#projektowanie">‹ TEKTORIA</a>
     <a href="#opis">OPIS</a>
     <a href="#faq">FAQ</a>
-    <a href="index.html?produkt=stalja#zamow" class="cta">POWIADOM MNIE</a>
+    <a href="darmowe/tek-stal-free.lsp" class="cta" download data-app="tek-stal">POBIERZ</a>
   </nav>
 </header>
 
@@ -630,13 +630,14 @@
     <h1>Zestawienie stali z rysunku. <span class="hl">Prosto do Excela.</span></h1>
     <p class="lead">Zestawienie profili z rysunku — z opisami elementów, zliczaniem długości i masy — eksportowane bezpośrednio do Excela przez COM. Bez pośredniego CSV, bez przepisywania ręcznego. Zbiorcze zestawienie z wielu arkuszy jednym poleceniem.</p>
     <div class="ctas">
-      <a href="index.html?produkt=stalja#zamow" class="btn btn-primary">Powiadom mnie o darmowej wersji</a>
-      <a href="docs/Instrukcja_instalacji_TEK-STAL.pdf" class="btn btn-ghost">Instrukcja instalacji (PDF)</a>
+      <a href="darmowe/tek-stal-free.lsp" class="btn btn-primary" download data-app="tek-stal">Pobierz darmową wersję</a>
+      <a href="#faq" class="btn btn-ghost">Jak wczytać skrypt</a>
     </div>
     <div class="hero-badges">
-      <span>ZWCAD 2022 Standard i nowsze</span>
+      <span>darmowa wersja: do 20 pozycji w jednym zestawieniu</span>
+      <span>ZWCAD 2022</span>
       <span>eksport do Excela albo tabelka w CAD</span>
-      <span>w zestawie z TEK-PROFIL jako TEK-KOMPLET</span>
+      <span>FREE 1.9 · 90 KB</span>
     </div>
   </div>
 </section>
@@ -686,7 +687,7 @@
       <div class="rv">
         <span class="cmd-chip">Polecenia: NPR / OPR / ZPR / ZESTPRC / ZESTPRX / SUMAPR</span>
         <h3>Koniec przepisywania do Excela</h3>
-        <div class="file">tek-stal.lsp · v1.8</div>
+        <div class="file">tek-stal-free.lsp · FREE 1.9 · 90 KB</div>
         <ul class="feats">
           <li>Bloki opisów tworzą się same przy pierwszym użyciu — zero szablonów DWG</li>
           <li>Automatyczne zestawienie profili z rysunku (BOM)</li>
@@ -696,11 +697,10 @@
           <li>Spójne banery wersji — zawsze wiesz, czego używasz</li>
         </ul>
         <div class="priceline">
-          <div class="price ask">Darmowa wersja w przygotowaniu</div>
-          <a href="index.html?produkt=stalja#zamow" class="btn btn-primary">Powiadom mnie o darmowej wersji</a>
+          <div class="price ask">Darmowa wersja do 20 pozycji</div>
+          <a href="darmowe/tek-stal-free.lsp" class="btn btn-primary" download data-app="tek-stal">Pobierz darmową wersję</a>
         </div>
         <div class="doc-links">
-          <a class="doc-link" href="docs/Instrukcja_instalacji_TEK-STAL.pdf">⬇ Instrukcja instalacji (PDF)</a>
         </div>
         <div class="compat">testowano na build 22.20_2023.10.12(#8730-af782e2d2ee)_x64_S</div>
       </div>
@@ -725,10 +725,11 @@
     <div class="bundle" style="margin-top:0;">
       <div>
         <h3 style="margin-top:0;">Darmowa wersja TEK-STAL</h3>
-        <p>Przygotowuję okrojoną wersję, która zrobi jedną konkretną rzecz od początku do końca. Plik pojawi się na tej stronie, gdy przejdzie testy. Dziś możesz pobrać <a href="index.html#darmowe">trzy darmowe LISP-y do ZWCAD</a>.</p>
+        <p>Darmowa wersja ma te same polecenia, a jedno zestawienie może mieć do 20 pozycji. Dotyczy to też zbiorczego SUMAPR. Przy większej liczbie zobaczysz komunikat i tabela nie powstanie.</p>
+        <p>Zapisz plik na dysku, wpisz w ZWCAD <code>APPLOAD</code>, wskaż plik i kliknij Load. Zacznij od polecenia <code>NPR</code>. Skryptu możesz używać w pracy zawodowej, ale nie zmieniaj go i nie sprzedawaj. Wyniki sprawdza projektant.</p>
       </div>
       <div>
-        <a href="index.html?produkt=stalja#zamow" class="btn btn-primary">Powiadom mnie</a>
+        <a href="darmowe/tek-stal-free.lsp" class="btn btn-primary" download data-app="tek-stal">Pobierz darmową wersję</a>
       </div>
     </div>
   </div>
@@ -741,13 +742,13 @@
       <h2 class="sec" style="margin-left:auto;margin-right:auto;">Pytania</h2>
     </div>
     <div class="faq">
-      <details><summary>Czy skrypty działają na ZWCAD Standard, bez wersji Professional?</summary>
-        <div class="a">Tak. Oba skrypty to czysty LISP bez modułów binarnych (ARX/ZRX), dlatego działają już na ZWCAD Standard. Testowane na ZWCAD 2022 Standard, build 22.20_2023.10.12.</div></details>
+      <details><summary>W jakiej wersji ZWCAD skrypt był testowany?</summary>
+        <div class="a">W ZWCAD 2022 Professional, build 22.20_2023.10.12. Skrypt to czysty LISP bez modułów binarnych (ARX/ZRX). W wersji Standard albo w innym wydaniu wypróbuj go najpierw na pustym rysunku.</div></details>
       <details><summary>Czy zadziałają w AutoCAD lub innym CAD?</summary>
-        <div class="a">Skrypty są pisane i testowane pod ZWCAD. Większość kodu to standardowy AutoLISP, ale poprawność działania gwarantuję wyłącznie w ZWCAD 2022 i nowszych.</div></details>
+        <div class="a">Skrypt jest pisany pod ZWCAD i tylko tam testowany. W innych programach nie gwarantuję, że zadziała.</div></details>
       <details><summary>Jak wygląda instalacja?</summary>
         <div class="a">
-          Jeden plik .lsp wczytywany poleceniem APPLOAD. Do każdego skryptu dołączona jest instrukcja PDF krok po kroku, w tym dodanie do autostartu ZWCAD. Tak to wygląda:
+          Jeden plik .lsp wczytywany poleceniem APPLOAD. W tym samym oknie Startup Suite doda go do autostartu ZWCAD. Tak to wygląda:
           <div class="frame-player" style="margin-top:14px;"
                data-frames='[
                  {"img":"img/instrukcja_01.jpg","caption":"1/6 — zapisujesz plik .lsp na dysku","duration":3000},
