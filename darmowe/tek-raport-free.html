@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEK-RAPORT</title><style>:root{--navy:#14263a;--navy2:#1d3550;--or:#e8590c;--or-d:#c2410c;--bg:#f2f4f6;--card:#fff;--line:#d5dce2;--txt:#1b2733;--dim:#5a6b7a;--ok:#1f7a45;--bad:#b42318;--warn:#8a5a00}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+header.tk{background:var(--navy);color:#fff;padding:12px 20px;display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap}
+header.tk .mark{width:34px;height:34px;flex:none}
+header.tk h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.02em}
+header.tk .sub{color:#b9c7d4;font-size:13px}
+header.tk .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--txt);border-radius:6px;padding:7px 13px;cursor:pointer}
+button:hover{border-color:#93a3b1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--or);outline-offset:1px}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.pri{background:var(--or-d);border-color:var(--or-d);color:#fff;font-weight:600}
+button.pri:hover{background:#a5370a}
+button.del{padding:3px 9px;color:var(--bad)}
+header.tk button{background:transparent;border-color:#48617a;color:#fff}
+header.tk button:hover{background:var(--navy2)}
+header.tk button.pri{background:var(--or-d);border-color:var(--or-d)}
+main{max-width:1280px;margin:0 auto;padding:18px 20px 30px;display:grid;gap:16px}
+.two{display:grid;gap:16px;grid-template-columns:minmax(300px,420px) minmax(0,1fr);align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.col{display:grid;gap:16px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;min-width:0}
+.card h2{font-size:16px;margin:0 0 10px}
+.card h3{font-size:14px;margin:14px 0 6px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px}
+label.f{display:block;font-size:13px;color:var(--dim)}
+label.f>span{display:block;margin-bottom:3px}
+label.c{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+label.c input{width:auto;margin-top:4px}
+input,select,textarea{font:inherit;width:100%;padding:6px 9px;border:1px solid #b8c4ce;border-radius:5px;background:#fff;color:var(--txt)}
+textarea{min-height:64px;resize:vertical}
+input[type=file]{padding:5px}
+input.err{border-color:var(--bad);background:#fff4f2}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:middle}
+th{background:#eaeff3;font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.sum td{font-weight:700;background:#f6f8fa}
+.big{font-size:34px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--dim);margin:8px 0 0}
+.msg{border-left:4px solid var(--warn);background:#fff8e8;padding:9px 13px;font-size:14px;border-radius:0 6px 6px 0;margin:8px 0}
+.msg.bad{border-color:var(--bad);background:#fdf0ee}.msg.ok{border-color:var(--ok);background:#eef8f2}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12.5px;font-weight:600;border:1px solid currentColor;white-space:nowrap}
+.pill.ok{color:var(--ok)}.pill.bad{color:var(--bad)}.pill.warn{color:var(--warn)}
+canvas,svg.dr{display:block;width:100%;height:auto;background:#fff}
+footer.tk{max-width:1280px;margin:0 auto;padding:0 20px 28px;font-size:13px;color:var(--dim)}
+footer.tk p{margin:4px 0}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 18px;border-radius:7px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw}
+#toast.on{opacity:1}
+#druk{display:none}
+@media print{
+ @page{size:A4;margin:14mm 14mm 16mm}
+ body{background:#fff;font-size:10.5pt;line-height:1.4}
+ header.tk,main,footer.tk,#toast{display:none!important}
+ #druk{display:block}
+ #druk h1{font-size:16pt;margin:0 0 4pt}#druk h2{font-size:12pt;margin:12pt 0 4pt;break-after:avoid}
+ #druk table{font-size:9.5pt}#druk th,#druk td{padding:3pt 5pt;border-color:#888}
+ #druk tr,#druk figure,#druk .nb{break-inside:avoid}
+ #druk .rh{display:flex;justify-content:space-between;border-bottom:1.5pt solid #14263a;padding-bottom:4pt;margin-bottom:10pt;font-size:9pt;color:#444}
+ #druk .rf{margin-top:14pt;border-top:.6pt solid #888;padding-top:4pt;font-size:8pt;color:#555}
+ #druk img,#druk svg{max-width:100%}
+ #druk .sign{display:flex;gap:24mm;padding-top:26mm;margin:0}#druk .sign div{flex:1;border-top:.6pt solid #333;padding-top:2pt;font-size:8.5pt;text-align:center}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;align-items:start}
+.ph figure{margin:0}.ph img{width:100%;height:130px;object-fit:cover;border:1px solid var(--line);border-radius:5px;display:block;margin-bottom:5px}
+.pre{white-space:pre-wrap}
+</style></head><body><noscript>Ten program wymaga włączonej obsługi JavaScript.</noscript><script>(()=>{var f=(t,e=document)=>e.querySelector(t),B=(t,e=document)=>[...e.querySelectorAll(t)],n=t=>String(t??"").replace(/[&<>"']/g,e=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[e]),C=t=>{let e=String(t??"").trim().replace(/\s/g,"").replace(",",".");return/^[-+]?(\d+\.?\d*|\.\d+)$/.test(e)?Number(e):NaN};var w=()=>{let t=new Date;return new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)},z=t=>/^\d{4}-\d\d-\d\d$/.test(t||"")?t.split("-").reverse().join("."):"–",I=t=>JSON.parse(JSON.stringify(t)),D=(t,e)=>t.map(a=>{let[i,o]=Array.isArray(a)?a:[a,a];return`<option value="${n(i)}"${String(i)===String(e)?" selected":""}>${n(o)}</option>`}).join("");function m(t){let e=f("#toast");e.textContent=t,e.classList.add("on"),clearTimeout(m.t),m.t=setTimeout(()=>e.classList.remove("on"),3200)}function J(t,e,a="application/octet-stream"){let i=URL.createObjectURL(e instanceof Blob?e:new Blob([e],{type:a})),o=document.createElement("a");o.href=i,o.download=t,document.body.append(o),o.click(),o.remove(),setTimeout(()=>URL.revokeObjectURL(i),3e4)}var j=(t,e=!1)=>new Promise(a=>{let i=document.createElement("input");i.type="file",i.accept=t,i.multiple=e,i.onchange=()=>a([...i.files]),i.oncancel=()=>a([]),i.click()}),N=t=>(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/Ł/g,"L").replace(/[^\w-]+/g,"_").replace(/^_+|_+$/g,"").slice(0,60);async function O(t,e=1600){let a=await createImageBitmap(t,{imageOrientation:"from-image"}),i=Math.min(1,e/Math.max(a.width,a.height)),o=document.createElement("canvas");o.width=Math.round(a.width*i),o.height=Math.round(a.height*i);let r=o.getContext("2d");return r.fillStyle="#fff",r.fillRect(0,0,o.width,o.height),r.drawImage(a,0,0,o.width,o.height),a.close?.(),{src:o.toDataURL("image/jpeg",.82),w:o.width,h:o.height}}var K=()=>new Promise((t,e)=>{let a=indexedDB.open("tek-free",1);a.onupgradeneeded=()=>a.result.createObjectStore("dane"),a.onsuccess=()=>t(a.result),a.onerror=()=>e(a.error)});async function T(t,e){let a=await K();try{return await new Promise((i,o)=>{let r=a.transaction("dane",t),l=e(r.objectStore("dane"));r.oncomplete=()=>i(l.result),r.onerror=r.onabort=()=>o(r.error)})}finally{a.close()}}var Z='<svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#e8590c"/><path d="M8 9h18v4.5h-6.6V26h-4.8V13.5H8z" fill="#fff"/></svg>';function A(t){let e={d:t.initial()};document.title=t.name+" – wersja darmowa",document.body.innerHTML=`<header class="tk">${Z}<div><h1>${t.name}</h1><div class="sub">${n(t.sub)}</div></div>
+   <div class="acts">${t.nofile?"":'<button data-act="new">Nowy</button><button data-act="open">Otwórz plik</button><button data-act="save">Zapisz plik</button>'}${t.report?'<button class="pri" data-act="print">Drukuj / zapisz PDF</button>':""}</div></header>
+   <main id="app"></main>
+   <footer class="tk"><p><b>Darmowe.</b> Możesz używać bez ograniczeń, także w pracy zawodowej. Nie zmieniaj programu i nie sprzedawaj go.</p>
+   <p>${t.limits}</p>
+   <p>Program działa bez internetu: plik nie wysyła niczego poza ten komputer. ${t.nofile?"Dokumenty nie są nigdzie zapamiętywane: po zamknięciu karty znikają.":"Dane zapisują się w tej przeglądarce. Ważne prace zapisuj też przyciskiem „Zapisz plik”."}</p>
+   <p>${t.name} FREE ${t.ver} · TEKTORIA · tektoria.pl · uwagi: kontakt@tektoria.pl</p>${t.credits?`<details><summary>Licencje użytych bibliotek</summary><pre style="white-space:pre-wrap">${n(t.credits)}</pre></details>`:""}</footer>
+   <div id="toast" role="status"></div><div id="druk"></div>`;let a,i=!1,o=()=>{i=!0,!t.nofile&&(clearTimeout(a),a=setTimeout(()=>T("readwrite",d=>d.put(I(e.d),t.id)).catch(()=>{}),500))},r=()=>{f("#app").innerHTML=t.view(e.d),t.mount?.(e.d),t.update?.(e.d)},l={get d(){return e.d},render:r,saveSoon:o,changed(){t.update?.(e.d),o()},set(d){e.d=d,r(),o()}},b=d=>{let s=d.target,u=s.dataset?.k;if(!u)return;let c=u.split("."),p=c.pop(),h=e.d;for(let $ of c)h=h[$];if(s.type==="checkbox")h[p]=s.checked;else if("n"in s.dataset){let $=C(s.value);s.classList.toggle("err",!Number.isFinite($)),h[p]=Number.isFinite($)?$:null}else h[p]=s.value;d.type==="change"&&"r"in s.dataset?(t.onchange?.(e.d,u),r()):t.update?.(e.d,u),o()};return f("#app").addEventListener("input",b),f("#app").addEventListener("change",b),document.addEventListener("click",async d=>{let s=d.target.closest("[data-act]");if(!s)return;let u=s.dataset.act;try{if(u==="new")s.dataset.sure||!i?(delete s.dataset.sure,s.textContent="Nowy",l.set(t.initial()),i=!1):(s.dataset.sure=1,s.textContent="Usunąć dane? Kliknij ponownie",setTimeout(()=>{delete s.dataset.sure,s.textContent="Nowy"},4e3));else if(u==="save")J(`${t.name}_${N(t.fname?.(e.d))||"dane"}_${w()}.json`,JSON.stringify({program:t.id,wersja:t.ver,dane:e.d}),"application/json"),m("Plik z danymi zapisany w folderze Pobrane.");else if(u==="open"){let[c]=await j(".json,application/json");if(!c)return;let p=JSON.parse(await c.text());if(p?.program!==t.id)throw Error("To nie jest plik programu "+t.name+".");t.valid(p.dane),l.set(p.dane),m("Wczytano dane.")}else if(u==="print"){let c=await t.report(e.d);if(!c)return;f("#druk").innerHTML=`<div class="rh"><b>${t.name}</b><span>${z(w())}</span></div>${c}<div class="rf">Sporządzono w darmowym programie ${t.name} FREE ${t.ver} (tektoria.pl).</div>`,await Promise.all(B("#druk img").map(h=>h.decode().catch(()=>{})));let p=document.title;document.title=`${t.name}_${N(t.fname?.(e.d))||"raport"}_${w()}`,window.print(),document.title=p}else await t.act?.(u,s,l)}catch(c){m(c instanceof SyntaxError?"Ten plik nie zawiera poprawnych danych.":c.message)}}),r(),t.nofile||T("readonly",d=>d.get(t.id)).then(d=>{if(d&&!i)try{t.valid(d),e.d=d,r(),i=!0}catch{}}).catch(()=>{}),l}function y(t,e,a="dane"){if(e!==null){if(Array.isArray(e)){if(!Array.isArray(t))throw Error("Uszkodzony plik: "+a);e[0]!==void 0&&t.forEach((i,o)=>y(i,e[0],`${a}.${o}`));return}if(typeof e=="object"){if(!t||typeof t!="object"||Array.isArray(t))throw Error("Uszkodzony plik: "+a);for(let i in e)y(t[i],e[i],`${a}.${i}`);return}if(typeof e=="number"?!(t===null||Number.isFinite(t)):typeof t!=typeof e)throw Error("Uszkodzony plik: "+a)}}var g=(t,e,a,i="")=>`<label class="f"><span>${t}</span><input data-k="${e}" value="${n(a)}" ${i}></label>`,x=(t,e,a,i="")=>`<label class="f"><span>${t}</span><textarea data-k="${e}" ${i}>${n(a)}</textarea></label>`,S=(t,e,a,i="")=>`<label class="f"><span>${t}</span><input type="date" data-k="${e}" value="${n(a)}" ${i}></label>`,P=(t,e,a,i,o="")=>`<label class="f"><span>${t}</span><select data-k="${e}" ${o}>${D(i,a)}</select></label>`;var L=(t,e,a)=>`<div class="ph">${e.map((i,o)=>`<figure><img src="${n(i.src)}" alt=""><div class="row" style="flex-wrap:nowrap"><input data-k="${t}.${o}.t" value="${n(i.t)}" placeholder="podpis" aria-label="Podpis zdjęcia"><button class="del" data-act="phdel" data-l="${t}" data-i="${o}" aria-label="Usuń zdjęcie">×</button></div></figure>`).join("")}${e.length<a?`<button data-act="phadd" data-l="${t}" data-max="${a}">+ zdjęcia (${e.length} z ${a})</button>`:""}</div>`,U=(t,e)=>e.split(".").reduce((a,i)=>a[i],t);async function R(t,e,a){if(t!=="phadd"&&t!=="phdel")return!1;if(t==="phdel")U(a.d,e.dataset.l).splice(+e.dataset.i,1);else{let i=await j("image/*",!0);if(!i.length)return!0;let o=U(a.d,e.dataset.l),r=e.dataset.max-o.length,l=0;for(let b of i.slice(0,r))try{o.push({...await O(b),t:""})}catch{l++}l?m("Nie udało się odczytać zdjęć: "+l+". Użyj plików JPG lub PNG (zdjęcia HEIC z iPhone’a trzeba zamienić na JPG)."):i.length>r&&m(`Dodano ${r}. W tym miejscu mieści się ${e.dataset.max} zdjęć.`)}return a.render(),a.saveSoon(),!0}var M=t=>{if(!Array.isArray(t)||t.some(e=>!/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(e?.src)||typeof e.t!="string"))throw Error("Uszkodzony plik: zdjęcia.")},F=(t,e=62)=>t.length?`<div style="display:flex;flex-wrap:wrap;gap:4mm;margin:5pt 0">${t.map(a=>`<figure style="margin:0;max-width:85mm"><img src="${n(a.src)}" style="max-height:${e}mm;max-width:85mm;display:block" alt="">${a.t?`<figcaption style="font-size:8.5pt">${n(a.t)}</figcaption>`:""}</figure>`).join("")}</div>`:"";var k=10,E={real:"Do wykonania",ust:"Usterka do naprawy",kont:"Do sprawdzenia",info:"Informacja"},v=()=>({kat:"real",gdzie:"",opis:"",kto:"",termin:"",foto:[]}),_=()=>({budowa:"",nr:"1",data:w(),autor:"",obecni:"",wstep:"",uwagi:[v()]}),q=t=>t.opis.trim()||t.foto.length;A({id:"tek-raport",name:"TEK-RAPORT",ver:"1.0",sub:"Raport z obchodu budowy: uwagi, zdjęcia, terminy",initial:_,fname:t=>`${t.budowa}_nr_${t.nr}`,limits:"Zakres: jeden obchód, do 10 uwag, po 4 zdjęcia na uwagę. Zdjęcia są zmniejszane do 1600 pikseli i zostają na tym komputerze.",valid(t){if(y(t,{..._(),uwagi:[{...v(),foto:[]}]}),t.uwagi.length>k)throw Error("Ten plik ma więcej niż 10 uwag.");t.uwagi.forEach(e=>{if(!E[e.kat])throw Error("Uszkodzony plik.");M(e.foto)})},view:t=>`<div class="card"><h2>Obchód</h2><div class="grid">${g("Budowa","budowa",t.budowa)}${g("Numer raportu","nr",t.nr)}${S("Data","data",t.data)}${g("Sporządził(a)","autor",t.autor)}</div><div class="grid" style="margin-top:10px">${g("Obecni","obecni",t.obecni)}</div><div style="margin-top:10px">${x("Wstęp (nieobowiązkowy)","wstep",t.wstep)}</div></div>
+   ${t.uwagi.map((e,a)=>`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Uwaga ${a+1}</h2><div class="row">${a?`<button data-act="up" data-i="${a}">Przesuń wyżej</button>`:""}<button class="del" data-act="udel" data-i="${a}">Usuń</button></div></div>
+     <div class="grid" style="margin-top:10px">${P("Rodzaj",`uwagi.${a}.kat`,e.kat,Object.entries(E))}${g("Miejsce (oś, poziom)",`uwagi.${a}.gdzie`,e.gdzie)}${g("Kto odpowiada",`uwagi.${a}.kto`,e.kto)}${S("Termin",`uwagi.${a}.termin`,e.termin)}</div><div style="margin:10px 0">${x("Opis",`uwagi.${a}.opis`,e.opis)}</div>${L(`uwagi.${a}.foto`,e.foto,4)}</div>`).join("")}
+   <div class="row"><button data-act="uadd"${t.uwagi.length>=k?" disabled":""}>+ uwaga</button><span class="note" style="margin:0">${t.uwagi.length} z ${k}</span></div>`,async act(t,e,a){if(await R(t,e,a))return;let i=a.d.uwagi,o=+e.dataset.i;if(t==="uadd"&&i.length<k)i.push(v());else if(t==="udel")i.splice(o,1),i.length||i.push(v());else if(t==="up")i.splice(o-1,0,...i.splice(o,1));else return;a.render(),a.saveSoon(),t==="uadd"&&f(`[data-k="uwagi.${i.length-1}.gdzie"]`).focus()},report(t){let e=t.uwagi.filter(q);if(!e.length)throw Error("Dodaj opis lub zdjęcie do co najmniej jednej uwagi.");return`<h1>Raport z obchodu nr ${n(t.nr)}</h1><table><tbody><tr><th style="width:35mm">Budowa</th><td>${n(t.budowa)}</td></tr><tr><th>Data</th><td>${z(t.data)}</td></tr><tr><th>Sporządził(a)</th><td>${n(t.autor)}</td></tr>${t.obecni?`<tr><th>Obecni</th><td>${n(t.obecni)}</td></tr>`:""}</tbody></table>${t.wstep?`<p class="pre">${n(t.wstep)}</p>`:""}
+    <h2>Spis uwag</h2><table><thead><tr><th>Nr</th><th>Rodzaj</th><th>Miejsce</th><th>Opis</th><th>Odpowiada</th><th>Termin</th></tr></thead><tbody>${e.map((a,i)=>`<tr><td class="n">${i+1}</td><td>${E[a.kat]}</td><td>${n(a.gdzie)}</td><td class="pre">${n(a.opis)}</td><td>${n(a.kto)}</td><td style="white-space:nowrap">${z(a.termin)}</td></tr>`).join("")}</tbody></table>
+    ${e.some(a=>a.foto.length)?"<h2>Zdjęcia</h2>"+e.map((a,i)=>a.foto.length?`<div class="nb"><b>Uwaga ${i+1}${a.gdzie?", "+n(a.gdzie):""}</b>${F(a.foto)}</div>`:"").join(""):""}`}});})();
+</script></body></html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEK-BHP</title><style>:root{--navy:#14263a;--navy2:#1d3550;--or:#e8590c;--or-d:#c2410c;--bg:#f2f4f6;--card:#fff;--line:#d5dce2;--txt:#1b2733;--dim:#5a6b7a;--ok:#1f7a45;--bad:#b42318;--warn:#8a5a00}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+header.tk{background:var(--navy);color:#fff;padding:12px 20px;display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap}
+header.tk .mark{width:34px;height:34px;flex:none}
+header.tk h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.02em}
+header.tk .sub{color:#b9c7d4;font-size:13px}
+header.tk .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--txt);border-radius:6px;padding:7px 13px;cursor:pointer}
+button:hover{border-color:#93a3b1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--or);outline-offset:1px}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.pri{background:var(--or-d);border-color:var(--or-d);color:#fff;font-weight:600}
+button.pri:hover{background:#a5370a}
+button.del{padding:3px 9px;color:var(--bad)}
+header.tk button{background:transparent;border-color:#48617a;color:#fff}
+header.tk button:hover{background:var(--navy2)}
+header.tk button.pri{background:var(--or-d);border-color:var(--or-d)}
+main{max-width:1280px;margin:0 auto;padding:18px 20px 30px;display:grid;gap:16px}
+.two{display:grid;gap:16px;grid-template-columns:minmax(300px,420px) minmax(0,1fr);align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.col{display:grid;gap:16px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;min-width:0}
+.card h2{font-size:16px;margin:0 0 10px}
+.card h3{font-size:14px;margin:14px 0 6px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px}
+label.f{display:block;font-size:13px;color:var(--dim)}
+label.f>span{display:block;margin-bottom:3px}
+label.c{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+label.c input{width:auto;margin-top:4px}
+input,select,textarea{font:inherit;width:100%;padding:6px 9px;border:1px solid #b8c4ce;border-radius:5px;background:#fff;color:var(--txt)}
+textarea{min-height:64px;resize:vertical}
+input[type=file]{padding:5px}
+input.err{border-color:var(--bad);background:#fff4f2}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:middle}
+th{background:#eaeff3;font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.sum td{font-weight:700;background:#f6f8fa}
+.big{font-size:34px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--dim);margin:8px 0 0}
+.msg{border-left:4px solid var(--warn);background:#fff8e8;padding:9px 13px;font-size:14px;border-radius:0 6px 6px 0;margin:8px 0}
+.msg.bad{border-color:var(--bad);background:#fdf0ee}.msg.ok{border-color:var(--ok);background:#eef8f2}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12.5px;font-weight:600;border:1px solid currentColor;white-space:nowrap}
+.pill.ok{color:var(--ok)}.pill.bad{color:var(--bad)}.pill.warn{color:var(--warn)}
+canvas,svg.dr{display:block;width:100%;height:auto;background:#fff}
+footer.tk{max-width:1280px;margin:0 auto;padding:0 20px 28px;font-size:13px;color:var(--dim)}
+footer.tk p{margin:4px 0}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 18px;border-radius:7px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw}
+#toast.on{opacity:1}
+#druk{display:none}
+@media print{
+ @page{size:A4;margin:14mm 14mm 16mm}
+ body{background:#fff;font-size:10.5pt;line-height:1.4}
+ header.tk,main,footer.tk,#toast{display:none!important}
+ #druk{display:block}
+ #druk h1{font-size:16pt;margin:0 0 4pt}#druk h2{font-size:12pt;margin:12pt 0 4pt;break-after:avoid}
+ #druk table{font-size:9.5pt}#druk th,#druk td{padding:3pt 5pt;border-color:#888}
+ #druk tr,#druk figure,#druk .nb{break-inside:avoid}
+ #druk .rh{display:flex;justify-content:space-between;border-bottom:1.5pt solid #14263a;padding-bottom:4pt;margin-bottom:10pt;font-size:9pt;color:#444}
+ #druk .rf{margin-top:14pt;border-top:.6pt solid #888;padding-top:4pt;font-size:8pt;color:#555}
+ #druk img,#druk svg{max-width:100%}
+ #druk .sign{display:flex;gap:24mm;padding-top:26mm;margin:0}#druk .sign div{flex:1;border-top:.6pt solid #333;padding-top:2pt;font-size:8.5pt;text-align:center}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;align-items:start}
+.ph figure{margin:0}.ph img{width:100%;height:130px;object-fit:cover;border:1px solid var(--line);border-radius:5px;display:block;margin-bottom:5px}
+.pre{white-space:pre-wrap}
+</style></head><body><noscript>Ten program wymaga włączonej obsługi JavaScript.</noscript><script>(()=>{var p=(t,e=document)=>e.querySelector(t),R=(t,e=document)=>[...e.querySelectorAll(t)],i=t=>String(t??"").replace(/[&<>"']/g,e=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[e]),H=t=>{let e=String(t??"").trim().replace(/\s/g,"").replace(",",".");return/^[-+]?(\d+\.?\d*|\.\d+)$/.test(e)?Number(e):NaN};var w=()=>{let t=new Date;return new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)},h=t=>/^\d{4}-\d\d-\d\d$/.test(t||"")?t.split("-").reverse().join("."):"–",_=t=>JSON.parse(JSON.stringify(t)),T=(t,e)=>t.map(a=>{let[n,o]=Array.isArray(a)?a:[a,a];return`<option value="${i(n)}"${String(n)===String(e)?" selected":""}>${i(o)}</option>`}).join("");function f(t){let e=p("#toast");e.textContent=t,e.classList.add("on"),clearTimeout(f.t),f.t=setTimeout(()=>e.classList.remove("on"),3200)}function C(t,e,a="application/octet-stream"){let n=URL.createObjectURL(e instanceof Blob?e:new Blob([e],{type:a})),o=document.createElement("a");o.href=n,o.download=t,document.body.append(o),o.click(),o.remove(),setTimeout(()=>URL.revokeObjectURL(n),3e4)}var I=(t,e=!1)=>new Promise(a=>{let n=document.createElement("input");n.type="file",n.accept=t,n.multiple=e,n.onchange=()=>a([...n.files]),n.oncancel=()=>a([]),n.click()}),D=t=>(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/Ł/g,"L").replace(/[^\w-]+/g,"_").replace(/^_+|_+$/g,"").slice(0,60);var K=()=>new Promise((t,e)=>{let a=indexedDB.open("tek-free",1);a.onupgradeneeded=()=>a.result.createObjectStore("dane"),a.onsuccess=()=>t(a.result),a.onerror=()=>e(a.error)});async function E(t,e){let a=await K();try{return await new Promise((n,o)=>{let r=a.transaction("dane",t),u=e(r.objectStore("dane"));r.oncomplete=()=>n(u.result),r.onerror=r.onabort=()=>o(r.error)})}finally{a.close()}}var W='<svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#e8590c"/><path d="M8 9h18v4.5h-6.6V26h-4.8V13.5H8z" fill="#fff"/></svg>';function N(t){let e={d:t.initial()};document.title=t.name+" – wersja darmowa",document.body.innerHTML=`<header class="tk">${W}<div><h1>${t.name}</h1><div class="sub">${i(t.sub)}</div></div>
+   <div class="acts">${t.nofile?"":'<button data-act="new">Nowy</button><button data-act="open">Otwórz plik</button><button data-act="save">Zapisz plik</button>'}${t.report?'<button class="pri" data-act="print">Drukuj / zapisz PDF</button>':""}</div></header>
+   <main id="app"></main>
+   <footer class="tk"><p><b>Darmowe.</b> Możesz używać bez ograniczeń, także w pracy zawodowej. Nie zmieniaj programu i nie sprzedawaj go.</p>
+   <p>${t.limits}</p>
+   <p>Program działa bez internetu: plik nie wysyła niczego poza ten komputer. ${t.nofile?"Dokumenty nie są nigdzie zapamiętywane: po zamknięciu karty znikają.":"Dane zapisują się w tej przeglądarce. Ważne prace zapisuj też przyciskiem „Zapisz plik”."}</p>
+   <p>${t.name} FREE ${t.ver} · TEKTORIA · tektoria.pl · uwagi: kontakt@tektoria.pl</p>${t.credits?`<details><summary>Licencje użytych bibliotek</summary><pre style="white-space:pre-wrap">${i(t.credits)}</pre></details>`:""}</footer>
+   <div id="toast" role="status"></div><div id="druk"></div>`;let a,n=!1,o=()=>{n=!0,!t.nofile&&(clearTimeout(a),a=setTimeout(()=>E("readwrite",d=>d.put(_(e.d),t.id)).catch(()=>{}),500))},r=()=>{p("#app").innerHTML=t.view(e.d),t.mount?.(e.d),t.update?.(e.d)},u={get d(){return e.d},render:r,saveSoon:o,changed(){t.update?.(e.d),o()},set(d){e.d=d,r(),o()}},S=d=>{let s=d.target,l=s.dataset?.k;if(!l)return;let c=l.split("."),m=c.pop(),y=e.d;for(let b of c)y=y[b];if(s.type==="checkbox")y[m]=s.checked;else if("n"in s.dataset){let b=H(s.value);s.classList.toggle("err",!Number.isFinite(b)),y[m]=Number.isFinite(b)?b:null}else y[m]=s.value;d.type==="change"&&"r"in s.dataset?(t.onchange?.(e.d,l),r()):t.update?.(e.d,l),o()};return p("#app").addEventListener("input",S),p("#app").addEventListener("change",S),document.addEventListener("click",async d=>{let s=d.target.closest("[data-act]");if(!s)return;let l=s.dataset.act;try{if(l==="new")s.dataset.sure||!n?(delete s.dataset.sure,s.textContent="Nowy",u.set(t.initial()),n=!1):(s.dataset.sure=1,s.textContent="Usunąć dane? Kliknij ponownie",setTimeout(()=>{delete s.dataset.sure,s.textContent="Nowy"},4e3));else if(l==="save")C(`${t.name}_${D(t.fname?.(e.d))||"dane"}_${w()}.json`,JSON.stringify({program:t.id,wersja:t.ver,dane:e.d}),"application/json"),f("Plik z danymi zapisany w folderze Pobrane.");else if(l==="open"){let[c]=await I(".json,application/json");if(!c)return;let m=JSON.parse(await c.text());if(m?.program!==t.id)throw Error("To nie jest plik programu "+t.name+".");t.valid(m.dane),u.set(m.dane),f("Wczytano dane.")}else if(l==="print"){let c=await t.report(e.d);if(!c)return;p("#druk").innerHTML=`<div class="rh"><b>${t.name}</b><span>${h(w())}</span></div>${c}<div class="rf">Sporządzono w darmowym programie ${t.name} FREE ${t.ver} (tektoria.pl).</div>`,await Promise.all(R("#druk img").map(y=>y.decode().catch(()=>{})));let m=document.title;document.title=`${t.name}_${D(t.fname?.(e.d))||"raport"}_${w()}`,window.print(),document.title=m}else await t.act?.(l,s,u)}catch(c){f(c instanceof SyntaxError?"Ten plik nie zawiera poprawnych danych.":c.message)}}),r(),t.nofile||E("readonly",d=>d.get(t.id)).then(d=>{if(d&&!n)try{t.valid(d),e.d=d,r(),n=!0}catch{}}).catch(()=>{}),u}function k(t,e,a="dane"){if(e!==null){if(Array.isArray(e)){if(!Array.isArray(t))throw Error("Uszkodzony plik: "+a);e[0]!==void 0&&t.forEach((n,o)=>k(n,e[0],`${a}.${o}`));return}if(typeof e=="object"){if(!t||typeof t!="object"||Array.isArray(t))throw Error("Uszkodzony plik: "+a);for(let n in e)k(t[n],e[n],`${a}.${n}`);return}if(typeof e=="number"?!(t===null||Number.isFinite(t)):typeof t!=typeof e)throw Error("Uszkodzony plik: "+a)}}var $=(t,e,a,n="")=>`<label class="f"><span>${t}</span><input data-k="${e}" value="${i(a)}" ${n}></label>`;var v=(t,e,a,n="")=>`<label class="f"><span>${t}</span><input type="date" data-k="${e}" value="${i(a)}" ${n}></label>`,L=(t,e,a,n,o="")=>`<label class="f"><span>${t}</span><select data-k="${e}" ${o}>${T(n,a)}</select></label>`;var P=(t,e="")=>t.map(a=>`<div class="msg ${e}">${a}</div>`).join("");var z=3,Z=30,J=["IBWR dla zakresu robót","Potwierdzenie zapoznania pracowników z IBWR","Potwierdzenie zapoznania z planem BIOZ","Oświadczenie osoby kierującej pracownikami","Wykaz osób z terminami szkoleń BHP i badań","Uprawnienia operatorów i UDT","Polisa OC","Potwierdzenie wprowadzenia na budowę"],U=[["brak","brak dokumentu"],["jest","jest, sprawdzony"],["popr","do poprawy"],["nd","nie dotyczy"]],j=t=>({n:t,st:"brak",do:"",u:""}),g=()=>({nazwa:"",zakres:"",start:"",kontakt:"",docs:J.map(j)}),B=()=>({budowa:"",autor:"",firmy:[g()]}),F=t=>Math.round((Date.parse(t)-Date.parse(w()))/864e5);function A(t){if(t.st==="nd")return["na","nie dotyczy"];if(t.st==="brak")return["bad","brak dokumentu"];if(t.st==="popr")return["bad","do poprawy"];if(!t.do)return["ok","sprawdzony"];let e=F(t.do);return e<0?["bad",`termin minął ${h(t.do)}`]:e<=Z?["warn",e===0?"ważny tylko do dziś":`kończy się za ${e} dni`.replace(/za 1 dni/,"za 1 dzień")]:["ok",`ważny do ${h(t.do)}`]}var x=t=>t.docs.filter(e=>e.n.trim()).map(e=>({x:e,s:A(e)})).filter(e=>["bad","warn"].includes(e.s[0])),M=t=>`<span class="pill ${t[0]}">${t[1]}</span>`,O=t=>{let e=x(t),a=e.filter(r=>r.s[0]==="bad").length,n=e.length-a,o=t.start&&F(t.start)<=0;return t.docs.some(r=>r.st!=="nd"&&r.n.trim())?a?["bad",`braki: ${a}${o?", roboty już trwają":""}`]:n?["warn",`kończące się terminy: ${n}`]:["ok","dokumenty kompletne"]:["warn","brak wymagań do sprawdzenia"]};N({id:"tek-bhp",name:"TEK-BHP",ver:"1.0",sub:"Dokumenty BHP podwykonawców: braki i terminy ważności",initial:B,fname:t=>t.budowa,limits:"Zakres: do 3 firm. Lista dokumentów jest przykładowa: dopasuj ją do robót, umowy i zasad budowy. Program nie decyduje o dopuszczeniu do pracy, robi to osoba odpowiedzialna. Nie wpisuj danych o zdrowiu ani numerów PESEL.",valid(t){if(k(t,{...B(),firmy:[{...g(),docs:[j("")]}]}),t.firmy.length>z||t.firmy.some(e=>e.docs.some(a=>!U.some(n=>n[0]===a.st))))throw Error("Uszkodzony plik.")},view:t=>`<div class="card"><h2>Budowa</h2><div class="grid">${$("Budowa","budowa",t.budowa)}${$("Sprawdza","autor",t.autor)}</div><div id="sum" style="margin-top:14px"></div></div>
+   ${t.firmy.map((e,a)=>`<div class="card"><div class="row" style="justify-content:space-between"><div class="row"><h2 style="margin:0">Firma ${a+1}</h2><span id="st${a}"></span></div><button class="del" data-act="fdel" data-i="${a}">Usuń firmę</button></div>
+    <div class="grid" style="margin:10px 0 14px">${$("Nazwa",`firmy.${a}.nazwa`,e.nazwa)}${$("Zakres robót",`firmy.${a}.zakres`,e.zakres)}${v("Początek robót",`firmy.${a}.start`,e.start)}${$("Kontakt",`firmy.${a}.kontakt`,e.kontakt)}</div>
+    <div class="scroll"><table><thead><tr><th style="min-width:240px">Dokument</th><th style="width:170px">Stan</th><th style="width:150px">Ważny do</th><th style="min-width:150px">Uwaga</th><th style="min-width:150px">Ocena</th><th></th></tr></thead><tbody>${e.docs.map((n,o)=>{let r=`firmy.${a}.docs.${o}`;return`<tr><td><input data-k="${r}.n" value="${i(n.n)}" aria-label="Dokument"></td><td>${L("",r+".st",n.st,U,'aria-label="Stan"')}</td><td>${v("",r+".do",n.do,'aria-label="Ważny do"')}</td><td><input data-k="${r}.u" value="${i(n.u)}" aria-label="Uwaga"></td><td id="o${a}_${o}"></td><td><button class="del" data-act="ddel" data-i="${a}" data-j="${o}" aria-label="Usuń dokument">×</button></td></tr>`}).join("")}</tbody></table></div><button data-act="dadd" data-i="${a}" style="margin-top:8px">+ dokument</button></div>`).join("")}
+   <div class="row"><button data-act="fadd"${t.firmy.length>=z?" disabled":""}>+ firma</button><span class="note" style="margin:0">${t.firmy.length} z ${z}</span></div>`,update(t){t.firmy.forEach((a,n)=>{p("#st"+n).innerHTML=M(O(a)),a.docs.forEach((o,r)=>{let u=A(o);p(`#o${n}_${r}`).innerHTML=u[0]==="na"?'<span class="note">nie dotyczy</span>':M(u)})});let e=t.firmy.flatMap(a=>x(a).filter(n=>n.x.do&&n.x.st==="jest").map(n=>({...n,f:a}))).sort((a,n)=>a.x.do.localeCompare(n.x.do));p("#sum").innerHTML=e.length?'<h3 style="margin-top:0">Najbliższe terminy</h3>'+P(e.slice(0,6).map(a=>`${i(a.f.nazwa||"Firma bez nazwy")}: ${i(a.x.n)}, ${a.s[1]}`)):'<p class="note">Terminy krótsze niż 30 dni pojawią się tutaj.</p>'},act(t,e,a){let n=a.d,o=+e.dataset.i;if(t==="fadd"&&n.firmy.length<z)n.firmy.push(g());else if(t==="fdel")n.firmy.splice(o,1),n.firmy.length||n.firmy.push(g());else if(t==="dadd")n.firmy[o].docs.push(j(""));else if(t==="ddel")n.firmy[o].docs.splice(+e.dataset.j,1);else return;a.render(),a.saveSoon()},report:t=>`<h1>Dokumenty BHP podwykonawców: braki i terminy</h1><p>Budowa: ${i(t.budowa)}<br>Sprawdza: ${i(t.autor)}<br>Stan na ${h(w())}</p>
+   <table><thead><tr><th>Firma</th><th>Zakres</th><th>Początek robót</th><th>Stan</th></tr></thead><tbody>${t.firmy.map(e=>`<tr><td>${i(e.nazwa)}</td><td>${i(e.zakres)}</td><td>${h(e.start)}</td><td>${O(e)[1]}</td></tr>`).join("")}</tbody></table>
+   ${t.firmy.map((e,a)=>{let n=x(e);return`<h2>${a+1}. ${i(e.nazwa||"Firma bez nazwy")}</h2>${e.kontakt?`<p>Kontakt: ${i(e.kontakt)}</p>`:""}${n.length?`<table><thead><tr><th>Do uzupełnienia</th><th style="width:48mm">Powód</th><th style="width:45mm">Uwaga</th></tr></thead><tbody>${n.map(o=>`<tr><td>${i(o.x.n)}</td><td>${o.s[1]}</td><td>${i(o.x.u)}</td></tr>`).join("")}</tbody></table>`:"<p>Bez braków na liście.</p>"}`}).join("")}
+   <p style="margin-top:12pt">Kompletność dokumentów nie oznacza dopuszczenia do robót. Decyduje osoba odpowiedzialna na budowie.</p>`});})();
+</script></body></html>
