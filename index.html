@@ -639,6 +639,11 @@
   }
   @media(max-width:900px){.apps{grid-template-columns:minmax(0,1fr);}}
   #darmowe{scroll-margin-top:30px;}
+  #pobierz{scroll-margin-top:90px;}
+  .pobierz em{font-style:normal;white-space:nowrap;}
+  @media(min-width:921px){.hero-inner{align-items:start;}}
+  .pobierz a{padding-top:9px;padding-bottom:9px;}
+  .pobierz a.lispy i{background:none;color:var(--cyan);border:1px solid var(--cyan);}
   .pcard .shotlink{display:block;border-bottom:1px solid var(--panel-line);background:#0b141c;}
   .pcard .shotlink img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;}
   .pc-body .tagline{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--txt-dim);}
@@ -678,7 +683,7 @@
     <a href="#budowa">DLA WYKONAWSTWA</a>
     <a href="#faq">FAQ</a>
     <a href="#zamow">NAPISZ</a>
-    <a href="#darmowe" class="cta">POBIERZ</a>
+    <a href="#pobierz" class="cta">POBIERZ</a>
   </nav>
 </header>
 
@@ -686,19 +691,25 @@
 <section class="hero cadgrid">
   <div class="hero-inner">
     <div>
-      <h1>Pobierz, wczytaj i <span class="hl">sprawdź na swoim rysunku.</span></h1>
-      <p class="lead">Darmowe LISP-y do ZWCAD oraz programy dla konstruktora i kierownika budowy. Przy każdym widzisz dane, wynik i rachunek albo ograniczenie, które warto znać. Autorem jest inżynier z uprawnieniami konstrukcyjno-budowlanymi.</p>
+      <h1>Pobierz, otwórz i <span class="hl">sprawdź na swoim projekcie.</span></h1>
+      <p class="lead">Osiem darmowych programów dla konstruktora i kierownika budowy oraz trzy LISP-y do ZWCAD. Przy każdym widzisz dane, wynik i rachunek albo ograniczenie, które warto znać. Autorem jest inżynier z uprawnieniami konstrukcyjno-budowlanymi.</p>
       <div class="ctas">
         <a href="#projektowanie" class="btn btn-ghost">Przykłady dla projektantów</a>
         <a href="#budowa" class="btn btn-ghost">Przykłady dla wykonawstwa</a>
       </div>
     </div>
-    <div class="pobierz">
-      <div class="ph">Do pobrania dzisiaj, bez rejestracji</div>
-      <a href="darmowe/tek-printall.lsp" download data-app="tek-printall"><b>Wszystkie arkusze do PDF jednym poleceniem</b><span>polecenie PDFALL · tek-printall.lsp · 6,6 KB</span><i>Pobierz</i></a>
-      <a href="darmowe/tek-draworder.lsp" download data-app="tek-draworder"><b>Pod spód albo na wierzch</b><span>polecenie DB / DF · tek-draworder.lsp · 0,9 KB</span><i>Pobierz</i></a>
-      <a href="darmowe/tek-warstwa.lsp" download data-app="tek-warstwa"><b>Przejmij warstwę z elementu</b><span>polecenie SS · tek-warstwa.lsp · 1,3 KB</span><i>Pobierz</i></a>
-      <p>ZWCAD 2022 Standard i nowsze. Kod jest jawny, otworzysz go w Notatniku.</p>
+    <div class="pobierz" id="pobierz">
+      <div class="ph">Darmowe programy, bez rejestracji</div>
+      <a href="darmowe/tek-skarpa-free.html" download data-app="tek-skarpa"><b>TEK-SKARPA</b><span>stateczność skarpy · <em>54&nbsp;KB</em></span><i>Pobierz</i></a>
+      <a href="darmowe/tek-calc-free.html" download data-app="tek-calc"><b>TEK-CALC</b><span>obciążenia dachu i stropu · <em>30&nbsp;KB</em></span><i>Pobierz</i></a>
+      <a href="darmowe/tek-plyta-free.html" download data-app="tek-plyta"><b>TEK-PŁYTA</b><span>momenty i ugięcia płyty · <em>43&nbsp;KB</em></span><i>Pobierz</i></a>
+      <a href="darmowe/tek-raport-free.html" download data-app="tek-raport"><b>TEK-RAPORT</b><span>raport z obchodu ze zdjęciami · <em>17&nbsp;KB</em></span><i>Pobierz</i></a>
+      <a href="darmowe/tek-biuro-budowy-free.html" download data-app="tek-biuro-budowy"><b>TEK-BIURO BUDOWY</b><span>protokół robót zanikających · <em>20&nbsp;KB</em></span><i>Pobierz</i></a>
+      <a href="darmowe/tek-bhp-free.html" download data-app="tek-bhp"><b>TEK-BHP</b><span>terminy dokumentów firm · <em>17&nbsp;KB</em></span><i>Pobierz</i></a>
+      <a href="darmowe/tek-audytor-free.html" download data-app="tek-audytor"><b>TEK-AUDYTOR</b><span>zasłanianie danych w PDF · <em>2,0&nbsp;MB</em></span><i>Pobierz</i></a>
+      <a href="darmowe/tek-inw-free.html" download data-app="tek-inw"><b>TEK-INW</b><span>zdjęcia oznaczone na rzucie · <em>2,1&nbsp;MB</em></span><i>Pobierz</i></a>
+      <a class="lispy" href="#darmowe"><b>LISP-y do ZWCAD</b><span>PDF-y z arkuszy, kolejność obiektów, warstwa</span><i>Zobacz 3 pliki</i></a>
+      <p>Zapisz plik na komputerze i otwórz dwuklikiem w Chrome albo Edge. Działa bez instalacji i bez internetu.</p>
     </div>
   </div>
 </section>
@@ -708,7 +719,7 @@
   <div class="wrap">
     <div class="rv">
       <h2 class="sec">Darmowe LISP-y do pobrania</h2>
-      <p class="sec-lead">Możesz ich używać bez ograniczeń w pracy zawodowej. Darmowe wersje do przeglądarki mają też <a href="#calc">TEK-CALC</a>, <a href="#skarpa">TEK-SKARPA</a>, <a href="#plyta">TEK-PŁYTA</a>, <a href="#raport">TEK-RAPORT</a>, <a href="#biuro">TEK-BIURO BUDOWY</a>, <a href="#bhp">TEK-BHP</a>, <a href="#audytor">TEK-AUDYTOR</a> i <a href="#inw">TEK-INW</a>.</p>
+      <p class="sec-lead">Możesz ich używać bez ograniczeń w pracy zawodowej. Darmowe programy do przeglądarki są <a href="#pobierz">na górze strony</a>.</p>
     </div>
     <div class="freegrid">
       <div class="freecard">
