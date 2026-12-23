@@ -85,14 +85,6 @@
             "@type": "Answer",
             "text": "Nie w obecnej wersji: płyta ma stałą grubość, bez belek, żeber i głowic. Zmienna grubość i głowice są w planie kolejnych wersji, bez terminu."
           }
-        },
-        {
-          "@type": "Question",
-          "name": "Ile kosztuje?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Cenę podam, gdy program wyjdzie z pilotażu. Udział w pilotażu jest nieodpłatny i nie zobowiązuje do zakupu."
-          }
         }
       ]
     }
@@ -559,6 +551,14 @@
   @media (prefers-reduced-motion: reduce){
     .rv{opacity:1;transform:none;transition:none;}
   }
+
+  /* ---------- przykład z programu: dane, wynik, kontrola ---------- */
+  dl.wynik{margin:18px 0 0;display:grid;grid-template-columns:108px minmax(0,1fr);gap:0 16px;font-size:.94rem;}
+  dl.wynik dt{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--cyan);padding:12px 0 10px;border-top:1px solid var(--panel-line);}
+  dl.wynik dd{margin:0;padding:9px 0 10px;border-top:1px solid var(--panel-line);}
+  dl.wynik code{color:var(--green);font-size:.88em;}
+  dl.wynik sub{font-size:.72em;line-height:0;}
+  @media(max-width:520px){dl.wynik{grid-template-columns:1fr;}dl.wynik dt{padding-bottom:0;}dl.wynik dd{border-top:none;padding-top:3px;}}
 </style>
 <style>
   /* ---------- podstrony produktowe ---------- */
@@ -641,6 +641,23 @@
       <span>Windows 10 / 11 (64-bit), wersja przenośna</span>
       <span>działa offline</span>
       <span>w filmie projekt przykładowy</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRZYKŁAD Z PROGRAMU ================= -->
+<section id="przyklad" style="border-top:1px solid var(--panel-line);padding-bottom:40px;">
+  <div class="wrap">
+    <h2 class="sec">Przykład z programu</h2>
+    <div class="prod" style="margin-top:28px;">
+      <div class="calc-video" style="margin-top:0;"><img src="img/wynik_plyta.jpg" alt="Mapa momentów mx stropu 12 × 12 m w TEK-PŁYTA, od −86,89 do 41,08 kNm/m" width="960" height="540" style="display:block;width:100%;height:auto;" decoding="async"></div>
+      <div>
+          <dl class="wynik">
+            <dt>wpisujesz</dt><dd>strop 12 × 12 m na sześciu słupach i ścianie, narysowany w ZWCAD i zapisany jako DXF</dd>
+            <dt>dostajesz</dt><dd>mapa m<sub>x</sub> od −86,89 do 41,08 kNm/m, 34 sprawdzone warunki, 0 błędów i 4 uwagi do decyzji projektanta</dd>
+            <dt>warto wiedzieć</dt><dd>program jest w pilotażu, więc wyniki traktuj jako porównawcze i sprawdź niezależnie</dd>
+          </dl>
+      </div>
     </div>
   </div>
 </section>
@@ -748,8 +765,9 @@
       <div>
         <span class="save">PILOTAŻ · BEZ OPŁAT</span>
         <h3>Szukam konstruktorów do testów</h3>
-        <p>Szukam projektantów konstrukcji, którzy policzą w TEK-PŁYTA kilka swoich stropów i porównają wyniki z programem, którego używają na co dzień. Interesują mnie rozbieżności, niejasne komunikaty i brakujące przypadki. Pilotaż jest nieodpłatny i nie zobowiązuje do zakupu; cenę podam, gdy program wyjdzie z pilotażu.</p>
+        <p>Szukam projektantów konstrukcji, którzy policzą w TEK-PŁYTA kilka swoich stropów i porównają wyniki z programem, którego używają na co dzień. Interesują mnie rozbieżności, niejasne komunikaty i brakujące przypadki. Pilotaż jest nieodpłatny.</p>
         <p><b style="color:var(--txt);">Ważne:</b> w pilotażu wyniki traktuj jako porównawcze — nie opieraj na nich dokumentacji, dopóki nie sprawdzisz ich niezależnie.</p>
+        <p>Darmowa wersja do pobrania jest w przygotowaniu. <a href="index.html?produkt=plyta#zamow">Powiadom mnie, gdy będzie gotowa</a>.</p>
       </div>
       <div>
         <a href="index.html?pilot=plyta#zamow" class="btn btn-primary">Zgłaszam się do pilotażu</a>
@@ -763,8 +781,7 @@
 <section id="faq" style="background:var(--bg2);border-top:1px solid var(--panel-line);">
   <div class="wrap">
     <div style="text-align:center;">
-      <div class="eyebrow" style="display:inline-block;">pytania</div>
-      <h2 class="sec" style="margin-left:auto;margin-right:auto;">Zanim zapytasz</h2>
+      <h2 class="sec" style="margin-left:auto;margin-right:auto;">Pytania</h2>
     </div>
     <div class="faq">
       <details><summary>Jak przygotować rysunek płyty?</summary>
@@ -777,8 +794,6 @@
         <div class="a">Nie. Program działa offline. Zakładka AI tworzy paczkę z promptem, danymi i wynikami, którą sam przekazujesz wybranemu asystentowi — albo nie przekazujesz wcale.</div></details>
       <details><summary>Czy policzy płytę z belkami albo głowicami słupów?</summary>
         <div class="a">Nie w obecnej wersji: płyta ma stałą grubość, bez belek, żeber i głowic. Zmienna grubość i głowice są w planie kolejnych wersji, bez terminu.</div></details>
-      <details><summary>Ile kosztuje?</summary>
-        <div class="a">Cenę podam, gdy program wyjdzie z pilotażu. Udział w pilotażu jest nieodpłatny i nie zobowiązuje do zakupu.</div></details>
     </div>
   </div>
 </section>
