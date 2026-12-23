@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TEK-PROFIL – przekroje stalowe w ZWCAD z tabelką parametrów (LISP) | TEKTORIA</title>
-<meta name="description" content="Skrypt LISP do ZWCAD: 12 typów profili stalowych (IPN, IPE, HEA, HEB, HEM, UPN, kątowniki, rury, SHS, RHS) jako scalona polilinia z osiami i tabelką parametrów.">
+<meta name="description" content="Skrypt LISP do ZWCAD: 814 profili stalowych (IPN, IPE, HEA, HEB, HEM, UPN, UPE, kątowniki, rury, SHS, RHS) jako scalona polilinia z osiami i tabelką parametrów.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tektoria.pl/tek-profil.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#0b1622">
 <meta property="og:type" content="website">
 <meta property="og:title" content="TEK-PROFIL – przekroje stalowe w ZWCAD z tabelką parametrów (LISP) | TEKTORIA">
-<meta property="og:description" content="Skrypt LISP do ZWCAD: 12 typów profili stalowych (IPN, IPE, HEA, HEB, HEM, UPN, kątowniki, rury, SHS, RHS) jako scalona polilinia z osiami i tabelką parametrów.">
+<meta property="og:description" content="Skrypt LISP do ZWCAD: 814 profili stalowych (IPN, IPE, HEA, HEB, HEM, UPN, UPE, kątowniki, rury, SHS, RHS) jako scalona polilinia z osiami i tabelką parametrów.">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:url" content="https://tektoria.pl/tek-profil.html">
 <meta property="og:site_name" content="TEKTORIA">
@@ -46,10 +46,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Czy skrypty działają na ZWCAD Standard, bez wersji Professional?",
+          "name": "W jakiej wersji ZWCAD skrypt był testowany?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tak. Oba skrypty to czysty LISP bez modułów binarnych (ARX/ZRX), dlatego działają już na ZWCAD Standard. Testowane na ZWCAD 2022 Standard, build 22.20_2023.10.12."
+            "text": "W ZWCAD 2022 Professional, build 22.20_2023.10.12, była testowana wersja 4.12. Wersja 4.13 zmienia tylko liczby w tablicach profili. Skrypt to czysty LISP bez modułów binarnych (ARX/ZRX). W wersji Standard albo w innym wydaniu wypróbuj go najpierw na pustym rysunku."
           }
         },
         {
@@ -57,7 +57,7 @@
           "name": "Czy zadziałają w AutoCAD lub innym CAD?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Skrypty są pisane i testowane pod ZWCAD. Większość kodu to standardowy AutoLISP, ale poprawność działania gwarantuję wyłącznie w ZWCAD 2022 i nowszych."
+            "text": "Skrypt jest pisany pod ZWCAD i tylko tam testowany. W innych programach nie gwarantuję, że zadziała."
           }
         },
         {
@@ -65,7 +65,7 @@
           "name": "Jak wygląda instalacja?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Jeden plik .lsp wczytywany poleceniem APPLOAD. Do każdego skryptu dołączona jest instrukcja PDF krok po kroku, w tym dodanie do autostartu ZWCAD. Tak to wygląda: ‹ 1 / 6 ⏸ ›"
+            "text": "Jeden plik .lsp wczytywany poleceniem APPLOAD. W tym samym oknie Startup Suite doda go do autostartu ZWCAD. Tak to wygląda: ‹ 1 / 6 ⏸ ›"
           }
         },
         {
@@ -611,7 +611,7 @@
     <a href="index.html#projektowanie">‹ TEKTORIA</a>
     <a href="#opis">OPIS</a>
     <a href="#faq">FAQ</a>
-    <a href="index.html?produkt=profil#zamow" class="cta">POWIADOM MNIE</a>
+    <a href="darmowe/tek-profil.lsp" class="cta" download data-app="tek-profil">POBIERZ</a>
   </nav>
 </header>
 
@@ -620,15 +620,16 @@
   <div class="wrap">
     <div class="eyebrow">TEK-PROFIL · skrypt LISP do ZWCAD · biblioteka przekrojów stalowych</div>
     <h1>Przekrój stalowy z okna dialogowego. <span class="hl">Z osiami i tabelką parametrów.</span></h1>
-    <p class="lead">Wybierasz typ i rozmiar z okna dialogowego, wskazujesz punkt — na rysunku ląduje gotowy przekrój jako jedna scalona polilinia, z osiami i tabelką parametrów. Geometria z zaokrągleniami wg normy, nie przybliżenia.</p>
+    <p class="lead">Wybierasz typ i rozmiar z okna dialogowego, wskazujesz punkt — na rysunku ląduje gotowy przekrój jako jedna scalona polilinia, z osiami i tabelką parametrów. Obrys ma zaokrąglenia z tablic profili. IPN, ceowniki C do 300 i teowniki T są rysowane w uproszczeniu, bez pochylenia stopek.</p>
     <div class="ctas">
-      <a href="index.html?produkt=profil#zamow" class="btn btn-primary">Powiadom mnie o darmowej wersji</a>
-      <a href="docs/Instrukcja_instalacji_TEK-PROFIL.pdf" class="btn btn-ghost">Instrukcja instalacji (PDF)</a>
+      <a href="darmowe/tek-profil.lsp" class="btn btn-primary" download data-app="tek-profil">Pobierz tek-profil.lsp</a>
+      <a href="#faq" class="btn btn-ghost">Jak wczytać skrypt</a>
     </div>
     <div class="hero-badges">
-      <span>ZWCAD 2022 Standard i nowsze</span>
+      <span>darmowy w całości, także do pracy zawodowej</span>
+      <span>ZWCAD 2022</span>
       <span>jeden plik .lsp, bez zależności</span>
-      <span>w zestawie z TEK-STAL jako TEK-KOMPLET</span>
+      <span>wersja 4.13 · 128 KB</span>
     </div>
   </div>
 </section>
@@ -657,20 +658,20 @@
       <div class="rv">
         <span class="cmd-chip">Polecenie: PROFIL / PS</span>
         <h3>Typ, rozmiar, punkt wstawienia</h3>
-        <div class="file">tek-profil.lsp · v4.11</div>
+        <div class="file">tek-profil.lsp · v4.13 · 128 KB</div>
         <ul class="feats">
-          <li>12 typów: IPN, IPE, HEA, HEB, HEM, UPN, kątowniki równo- i nierównoramienne, teowniki, rury okrągłe, SHS, RHS, płaskowniki, pręty</li>
+          <li>814 profili w 23 typach: IPN, IPE, HEA, HEB, HEM, UPN, UPE, kątowniki, teowniki, rury okrągłe, SHS, RHS, płaskowniki, pręty, połówki dwuteowników</li>
           <li>Tabelka parametrów przekroju (A, G, Ix, Wx, ix, Iy, Wy, iy) wstawiana automatycznie</li>
+          <li>Obrys IPN, połówek IPN, ceowników C do 300 i teowników T jest uproszczony (bez pochylenia stopek), więc jego pole różni się od tabelki zwykle o 1–3%; do obliczeń bierz wartości z tabelki</li>
           <li>Skala i wielokrotne wstawianie w pętli</li>
           <li>Warstwy K-STAL / PS-OS / K-OPISY — gotowe pod standard rysunkowy</li>
           <li>Jeden plik .lsp — bez zależności zewnętrznych</li>
         </ul>
         <div class="priceline">
-          <div class="price ask">Darmowa wersja w przygotowaniu</div>
-          <a href="index.html?produkt=profil#zamow" class="btn btn-primary">Powiadom mnie o darmowej wersji</a>
+          <div class="price ask">Darmowy w całości</div>
+          <a href="darmowe/tek-profil.lsp" class="btn btn-primary" download data-app="tek-profil">Pobierz tek-profil.lsp</a>
         </div>
         <div class="doc-links">
-          <a class="doc-link" href="docs/Instrukcja_instalacji_TEK-PROFIL.pdf">⬇ Instrukcja instalacji (PDF)</a>
         </div>
         <div class="compat">testowano na build 22.20_2023.10.12(#8730-af782e2d2ee)_x64_S</div>
       </div>
@@ -679,7 +680,7 @@
         <div class="frame-player"
              data-frames='[
                {"img":"img/profil_01.jpg","caption":"1/6 — wpisujesz PROFIL w linii poleceń","duration":2600},
-               {"img":"img/profil_02.jpg","caption":"2/6 — okno wyboru: 12 typów profili, opcje tabelki i skali","duration":3000},
+               {"img":"img/profil_02.jpg","caption":"2/6 — okno wyboru: typ, rozmiar, opcje tabelki i skali","duration":3000},
                {"img":"img/profil_03.jpg","caption":"3/6 — wybierasz rozmiar, np. HEB 220","duration":3000},
                {"img":"img/profil_04.jpg","caption":"4/6 — wskazujesz środek przekroju; pętla: od razu kolejny profil","duration":3000},
                {"img":"img/profil_05.jpg","caption":"5/6 — gotowy przekrój z osiami i tabelką parametrów","duration":3200},
@@ -704,11 +705,11 @@
   <div class="wrap">
     <div class="bundle" style="margin-top:0;">
       <div>
-        <h3 style="margin-top:0;">Darmowa wersja TEK-PROFIL</h3>
-        <p>Przygotowuję okrojoną wersję, która zrobi jedną konkretną rzecz od początku do końca. Plik pojawi się na tej stronie, gdy przejdzie testy. Dziś możesz pobrać <a href="index.html#darmowe">trzy darmowe LISP-y do ZWCAD</a>.</p>
+        <h3 style="margin-top:0;">Pobierz i wczytaj w ZWCAD</h3>
+        <p>Zapisz plik na dysku, wpisz w ZWCAD <code>APPLOAD</code>, wskaż plik i kliknij Load. Potem wpisz <code>PROFIL</code>. Skryptu możesz używać bez ograniczeń w pracy zawodowej, ale nie zmieniaj go i nie sprzedawaj. Wartości z tabelki sprawdza projektant. Są też <a href="index.html#darmowe">trzy małe LISP-y do ZWCAD</a>.</p>
       </div>
       <div>
-        <a href="index.html?produkt=profil#zamow" class="btn btn-primary">Powiadom mnie</a>
+        <a href="darmowe/tek-profil.lsp" class="btn btn-primary" download data-app="tek-profil">Pobierz tek-profil.lsp</a>
       </div>
     </div>
   </div>
@@ -721,13 +722,13 @@
       <h2 class="sec" style="margin-left:auto;margin-right:auto;">Pytania</h2>
     </div>
     <div class="faq">
-      <details><summary>Czy skrypty działają na ZWCAD Standard, bez wersji Professional?</summary>
-        <div class="a">Tak. Oba skrypty to czysty LISP bez modułów binarnych (ARX/ZRX), dlatego działają już na ZWCAD Standard. Testowane na ZWCAD 2022 Standard, build 22.20_2023.10.12.</div></details>
+      <details><summary>W jakiej wersji ZWCAD skrypt był testowany?</summary>
+        <div class="a">W ZWCAD 2022 Professional, build 22.20_2023.10.12, była testowana wersja 4.12. Wersja 4.13 zmienia tylko liczby w tablicach profili. Skrypt to czysty LISP bez modułów binarnych (ARX/ZRX). W wersji Standard albo w innym wydaniu wypróbuj go najpierw na pustym rysunku.</div></details>
       <details><summary>Czy zadziałają w AutoCAD lub innym CAD?</summary>
-        <div class="a">Skrypty są pisane i testowane pod ZWCAD. Większość kodu to standardowy AutoLISP, ale poprawność działania gwarantuję wyłącznie w ZWCAD 2022 i nowszych.</div></details>
+        <div class="a">Skrypt jest pisany pod ZWCAD i tylko tam testowany. W innych programach nie gwarantuję, że zadziała.</div></details>
       <details><summary>Jak wygląda instalacja?</summary>
         <div class="a">
-          Jeden plik .lsp wczytywany poleceniem APPLOAD. Do każdego skryptu dołączona jest instrukcja PDF krok po kroku, w tym dodanie do autostartu ZWCAD. Tak to wygląda:
+          Jeden plik .lsp wczytywany poleceniem APPLOAD. W tym samym oknie Startup Suite doda go do autostartu ZWCAD. Tak to wygląda:
           <div class="frame-player" style="margin-top:14px;"
                data-frames='[
                  {"img":"img/instrukcja_01.jpg","caption":"1/6 — zapisujesz plik .lsp na dysku","duration":3000},
